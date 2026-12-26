@@ -1,0 +1,23 @@
+spicy_min: 3
+ingredient_aliases:
+  पनीर: paneer
+  आलू: aloo
+  चिकन: chicken
+  दाल: dal
+  अंडा: egg
+  चावल: rice
+cuisine_aliases:
+  dessert: Desserts
+  desserts: Desserts
+  chinese: Chinese
+light:
+  max_spice: 2
+  cuisines: [Healthy, South Indian]
+ranking:
+  rating: 0.40
+  eta: 0.30
+  price_fit: 0.20
+  past_order_affinity: 0.10
+lifecycle:
+  accepted_prep_fraction: 0.10
+  preparing_prep_fraction: 0.25

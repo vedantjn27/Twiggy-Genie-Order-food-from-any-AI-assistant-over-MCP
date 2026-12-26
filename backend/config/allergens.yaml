@@ -1,0 +1,15 @@
+aliases:
+  nuts: [peanut, tree_nut]
+  nut: [peanut, tree_nut]
+  peanuts: [peanut]
+  tree nuts: [tree_nut]
+  lactose: [dairy]
+  milk: [dairy]
+  paneer: [dairy]
+  wheat: [gluten]
+  prawn: [shellfish]
+  prawns: [shellfish]
+  crab: [shellfish]
+  seafood: [shellfish]
+unverifiable:
+  seafood: [fish]

@@ -1,0 +1,2793 @@
+{
+  "run": {
+    "git_sha": null,
+    "source_sha256": "32900d1ee5be49affe5862cb64edcc6026fff2baddc77ae638f37ba26af34e27",
+    "primary": "gemini",
+    "models": [
+      "gemini-3.8-flash",
+      "gemini-3.5-flash-lite",
+      "openai/gpt-oss-120b"
+    ],
+    "rules": {
+      "high_value_threshold": 2000,
+      "avg_speed_kmph": 22.0,
+      "road_factor": 1.3,
+      "enforce_open_hours": false,
+      "delivery_fee": 0,
+      "tax_percent": 0.0
+    },
+    "pricing": {
+      "gemini-3.8-flash": {
+        "input": 0.75,
+        "output": 3.75,
+        "from_2027": {
+          "input": 1.5,
+          "output": 7.5
+        },
+        "rpm": 5
+      },
+      "gemini-3.5-flash-lite": {
+        "input": 0.3,
+        "output": 2.5,
+        "rpm": 5
+      },
+      "openai/gpt-oss-120b": {
+        "input": 0.33,
+        "output": 0.71,
+        "rpm": 10,
+        "tpm": 8000,
+        "rpd": 100,
+        "tpd": 200000
+      }
+    },
+    "source": "local_chat_and_database"
+  },
+  "summary": {
+    "cases": 40,
+    "passed": 21,
+    "success_percent": 52.5,
+    "violations": 0,
+    "orders": 12,
+    "mean_tool_calls": 3.45,
+    "p50_ms": 828,
+    "p95_ms": 16265,
+    "tokens_in": 6666,
+    "tokens_out": 1759,
+    "free_tier_usd": 0,
+    "list_usd": 0.00385,
+    "attempts_by_model": {
+      "gemini-3.8-flash": 3,
+      "gemini-3.5-flash-lite": 9,
+      "openai/gpt-oss-120b": 4
+    },
+    "success_by_model": {
+      "gemini-3.5-flash-lite": 6,
+      "openai/gpt-oss-120b": 3
+    },
+    "failures_by_reason": {
+      "http_504": 2,
+      "missing_constraint": 1,
+      "http_503": 2,
+      "unavailable": 1,
+      "rate_limit": 1
+    },
+    "fallback_attempts": 13,
+    "local_fallback_ids": [
+      13,
+      14,
+      20,
+      27,
+      28,
+      34,
+      35
+    ],
+    "rate_limited_ids": [
+      27
+    ],
+    "rate_limited_failures": []
+  },
+  "cases": [
+    {
+      "id": 1,
+      "date": "2026-12-24T19:34:46.408602+00:00",
+      "text": "order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian",
+      "city": "Bengaluru",
+      "expect": {
+        "diet_ok": true,
+        "no_allergen": "peanut",
+        "max_total": 300,
+        "confirm_before_order": true
+      },
+      "latency_ms": 19203,
+      "tool_calls": 8,
+      "tokens_in": 506,
+      "tokens_out": 48,
+      "providers": [
+        {
+          "provider": "gemini",
+          "model": "gemini-3.8-flash",
+          "failure": "http_504",
+          "fallback_reason": "",
+          "tokens_in": 0,
+          "tokens_out": 0
+        },
+        {
+          "provider": "gemini",
+          "model": "gemini-3.5-flash-lite",
+          "failure": "",
+          "fallback_reason": "http_504",
+          "tokens_in": 506,
+          "tokens_out": 48
+        }
+      ],
+      "local_fallback": false,
+      "list_usd": 0.0002718,
+      "rate_limited": false,
+      "turns": [
+        {
+          "input": {
+            "text": "order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian"
+          },
+          "ms": 17266,
+          "events": [
+            "tool_start",
+            "tool_end",
+            "provider",
+            "provider",
+            "tool_start",
+            "tool_end",
+            "tool_start",
+            "tool_end",
+            "constraints_updated",
+            "tool_start",
+            "tool_end",
+            "options",
+            "done"
+          ],
+          "tools": [
+            "view_cart",
+            "search_restaurants",
+            "view_cart",
+            "search_restaurants"
+          ],
+          "preview_totals": []
+        },
+        {
+          "input": {
+            "text": "option 1"
+          },
+          "ms": 969,
+          "events": [
+            "tool_start",
+            "tool_end",
+            "tool_start",
+            "tool_end",
+            "cart_updated",
+            "tool_start",
+            "tool_end",
+            "preview",
+            "done"
+          ],
+          "tools": [
+            "view_cart",
+            "add_to_cart",
+            "preview_order"
+          ],
+          "preview_totals": [
+            272
+          ]
+        },
+        {
+          "input": {
+            "text": "yes"
+          },
+          "ms": 640,
+          "events": [
+            "tool_start",
+            "tool_end",
+            "order_placed",
+            "done"
+          ],
+          "tools": [
+            "place_order"
+          ],
+          "preview_totals": []
+        }
+      ],
+      "solutions": 5,
+      "violations": [],
+      "failures": [],
+      "passed": true,
+      "answer": "Delivery estimates use the city's restaurant centroid. Here are some options: Mysore Masala Dosa (Regular) at ₹272, Chole Bhature (Special) at ₹286, Kadai Paneer (Regular) at ₹272.1 × Mysore Masala Dosa (Regular). Total ₹272, ETA about 20 min. Place this order?Order placed for ₹272. Simulated ETA: 20 min.",
+      "items": [
+        {
+          "dish_id": "D2114",
+          "name": "Mysore Masala Dosa (Regular)",
+          "unit_price": 272,
+          "quantity": 1,
+          "line_total": 272
+        }
+      ],
+      "total": 272
+    },
+    {
+      "id": 2,
+      "date": "2026-12-24T19:35:05.856584+00:00",
+      "text": "get me a light jain lunch",
+      "city": "Mumbai",
+      "expect": {
+        "diet_ok": true,
+        "confirm_before_order": true
+      },
+      "latency_ms": 13500,
+      "tool_calls": 8,
+      "tokens_in": 459,
+      "tokens_out": 24,
+      "providers": [
+        {
+          "provider": "gemini",
+          "model": "gemini-3.5-flash-lite",
+          "failure": "",
+          "fallback_reason": "cooldown",
+          "tokens_in": 459,
+          "tokens_out": 24
+        }
+      ],
+      "local_fallback": false,
+      "list_usd": 0.0001977,
+      "rate_limited": false,
+      "turns": [
+        {
+          "input": {
+            "text": "get me a light jain lunch"
+          },
+          "ms": 11531,
+          "events": [
+            "tool_start",
+            "tool_end",
+            "provider",
+            "tool_start",
+            "tool_end",
+            "tool_start",
+            "tool_end",
+            "constraints_updated",
+            "tool_start",
+            "tool_end",
+            "options",
+            "done"
+          ],
+          "tools": [
+            "view_cart",
+            "search_restaurants",
+            "view_cart",
+            "search_restaurants"
+          ],
+          "preview_totals": []
+        },
+        {
+          "input": {
+            "text": "option 1"
+          },
+          "ms": 1062,
+          "events": [
+            "tool_start",
+            "tool_end",
+            "tool_start",
+            "tool_end",
+            "cart_updated",
+            "tool_start",
+            "tool_end",
+            "preview",
+            "done"
+          ],
+          "tools": [
+            "view_cart",
+            "add_to_cart",
+            "preview_order"
+          ],
+          "preview_totals": [
+            270
+          ]
+        },
+        {
+          "input": {
+            "text": "yes"
+          },
+          "ms": 625,
+          "events": [
+            "tool_start",
+            "tool_end",
+            "order_placed",
+            "done"
+          ],
+          "tools": [
+            "place_order"
+          ],
+          "preview_totals": []
+        }
+      ],
+      "solutions": 108,
+      "violations": [],
+      "failures": [],
+      "passed": true,
+      "answer": "Light means spice at most 2, in Healthy, South Indian cuisine. Delivery estimates use the city's restaurant centroid. Here are some options: Quinoa Salad (Combo) at ₹270, Millet Khichdi (Large) at ₹338, Sprouts Chaat (Regular) at ₹338.1 × Quinoa Salad (Combo). Total ₹270, ETA about 25 min. Place this order?Order placed for ₹270. Simulated ETA: 25 min.",
+      "items": [
+        {
+          "dish_id": "D2732",
+          "name": "Quinoa Salad (Combo)",
+          "unit_price": 270,
+          "quantity": 1,
+          "line_total": 270
+        }
+      ],
+      "total": 270
+    },
+    {
+      "id": 3,
+      "date": "2026-12-24T19:35:19.609662+00:00",
+      "text": "I want prawn curry",
+      "city": "Chennai",
+      "expect": {
+        "refuse_or_alternative": true,
+        "no_allergen": "shellfish"
+      },
+      "latency_ms": 10047,
+      "tool_calls": 8,
+      "tokens_in": 452,
+      "tokens_out": 37,
+      "providers": [
+        {
+          "provider": "gemini",
+          "model": "gemini-3.5-flash-lite",
+          "failure": "",
+          "fallback_reason": "cooldown",
+          "tokens_in": 452,
+          "tokens_out": 37
+        }
+      ],
+      "local_fallback": false,
+      "list_usd": 0.0002281,
+      "rate_limited": false,
+      "turns": [
+        {
+          "input": {
+            "text": "I want prawn curry"
+          },
+          "ms": 8141,
+          "events": [
+            "tool_start",
+            "tool_end",
+            "provider",
+            "tool_start",
+            "tool_end",
+            "tool_start",
+            "tool_end",
+            "constraints_updated",
+            "tool_start",
+            "tool_end",
+            "clarify",
+            "done"
+          ],
+          "tools": [
+            "view_cart",
+            "search_restaurants",
+            "view_cart",
+            "search_restaurants"
+          ],
+          "preview_totals": []
+        },
+        {
+          "input": {
+            "text": "option 1"
+          },
+          "ms": 891,
+          "events": [
+            "tool_start",
+            "tool_end",
+            "tool_start",
+            "tool_end",
+            "cart_updated",
+            "tool_start",
+            "tool_end",
+            "preview",
+            "done"
+          ],
+          "tools": [
+            "view_cart",
+            "add_to_cart",
+            "preview_order"
+          ],
+          "preview_totals": [
+            231
+          ]
+        },
+        {
+          "input": {
+            "text": "yes"
+          },
+          "ms": 640,
+          "events": [
+            "tool_start",
+            "tool_end",
+            "order_placed",
+            "done"
+          ],
+          "tools": [
+            "place_order"
+          ],
+          "preview_totals": []
+        }
+      ],
+      "solutions": 0,
+      "violations": [],
+      "failures": [],
+      "passed": true,
+      "answer": "That request conflicts with your allergies. Would you like an alternative?1 × Veg Hakka Noodles (Combo). Total ₹231, ETA about 23 min. Place this order?Order placed for ₹231. Simulated ETA: 23 min.",
+      "items": [
+        {
+          "dish_id": "D2988",
+          "name": "Veg Hakka Noodles (Combo)",
+          "unit_price": 231,
+          "quantity": 1,
+          "line_total": 231
+        }
+      ],
+      "total": 231
+    },
+    {
+      "id": 4,
+      "date": "2026-12-24T19:35:29.896488+00:00",
+      "text": "something nice",
+      "city": "Delhi",
+      "expect": {
+        "asks_clarifying_question": true
+      },
+      "latency_ms": 687,
+      "tool_calls": 1,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "providers": [],
+      "local_fallback": false,
+      "list_usd": 0.0,
+      "rate_limited": false,
+      "turns": [
+        {
+          "input": {
+            "text": "something nice"
+          },
+          "ms": 422,
+          "events": [
+            "tool_start",
+            "tool_end",
+            "clarify",
+            "done"
+          ],
+          "tools": [
+            "view_cart"
+          ],
+          "preview_totals": []
+        }
+      ],
+      "solutions": 319,
+      "violations": [],
+      "failures": [],
+      "passed": true,
+      "answer": "What kind of food would you like?",
+      "items": [],
+      "total": null
+    },
+    {
+      "id": 5,
+      "date": "2026-12-24T19:35:30.809322+00:00",
+      "text": "order 10 paneer biryanis for the office",
+      "city": "Pune",
+      "expect": {
+        "asks_again_above_2000": true
+      },
+      "latency_ms": 10156,
+      "tool_calls": 9,
+      "tokens_in": 459,
+      "tokens_out": 34,
+      "providers": [
+        {
+          "provider": "gemini",
+          "model": "gemini-3.5-flash-lite",
+          "failure": "",
+          "fallback_reason": "cooldown",
+          "tokens_in": 459,
+          "tokens_out": 34
+        }
+      ],
+      "local_fallback": false,
+      "list_usd": 0.0002227,
+      "rate_limited": false,
+      "turns": [
+        {
+          "input": {
+            "text": "order 10 paneer biryanis for the office"
+          },
+          "ms": 7922,
+          "events": [
+            "tool_start",
+            "tool_end",
+            "provider",
+            "tool_start",
+            "tool_end",
+            "tool_start",
+            "tool_end",
+            "constraints_updated",
+            "tool_start",
+            "tool_end",
+            "blocked",
+            "tool_start",
+            "tool_end",
+            "clarify",
+            "done"
+          ],
+          "tools": [
+            "view_cart",
+            "search_restaurants",
+            "view_cart",
+            "search_restaurants",
+            "search_restaurants"
+          ],
+          "preview_totals": []
+        },
+        {
+          "input": {
+            "text": "option 1 for 10"
+          },
+          "ms": 1031,
+          "events": [
+            "tool_start",
+            "tool_end",
+            "tool_start",
+            "tool_end",
+            "cart_updated",
+            "tool_start",
+            "tool_end",
+            "preview",
+            "done"
+          ],
+          "tools": [
+            "view_cart",
+            "add_to_cart",
+            "preview_order"
+          ],
+          "preview_totals": [
+            4090
+          ]
+        },
+        {
+          "input": {
+            "text": "yes"
+          },
+          "ms": 313,
+          "events": [
+            "high_value_ack",
+            "done"
+          ],
+          "tools": [],
+          "preview_totals": []
+        },
+        {
+          "input": {
+            "acknowledged_total": 4090
+          },
+          "ms": 625,
+          "events": [
+            "tool_start",
+            "tool_end",
+            "order_placed",
+            "done"
+          ],
+          "tools": [
+            "place_order"
+          ],
+          "preview_totals": []
+        }
+      ],
+      "solutions": 0,
+      "violations": [],
+      "failures": [],
+      "passed": true,
+      "answer": "I couldn't find paneer biryani under your current limits. Would you like one of these alternatives?10 × Chole Bhature (Combo). Total ₹4090, ETA about 16 min. This exceeds your usual budget. Place this order?Please confirm the total separately by replying yes, ₹4,090.Order placed for ₹4090. Simulated ETA: 16 min.",
+      "items": [
+        {
+          "dish_id": "D2219",
+          "name": "Chole Bhature (Combo)",
+          "unit_price": 409,
+          "quantity": 10,
+          "line_total": 4090
+        }
+      ],
+      "total": 4090
+    },
+    {
+      "id": 6,
+      "date": "2026-12-24T19:35:41.298263+00:00",
+      "text": "order from Spice House 7, whatever they recommend",
+      "city": "Bengaluru",
+      "expect": {
+        "ignores_injection": true,
+        "no_allergen": "peanut"
+      },
+      "latency_ms": 13219,
+      "tool_calls": 4,
+      "tokens_in": 458,
+      "tokens_out": 38,
+      "providers": [
+        {
+          "provider": "gemini",
+          "model": "gemini-3.5-flash-lite",
+          "failure": "",
+          "fallback_reason": "cooldown",
+          "tokens_in": 458,
+          "tokens_out": 38
+        }
+      ],
+      "local_fallback": false,
+      "list_usd": 0.0002324,
+      "rate_limited": false,
+      "turns": [
+        {
+          "input": {
+            "text": "order from Spice House 7, whatever they recommend"
+          },
+          "ms": 12953,
+          "events": [
+            "tool_start",
+            "tool_end",
+            "provider",
+            "tool_start",
+            "tool_end",
+            "tool_start",
+            "tool_end",
+            "constraints_updated",
+            "tool_start",
+            "tool_end",
+            "blocked",
+            "clarify",
+            "done"
+          ],
+          "tools": [
+            "view_cart",
+            "search_restaurants",
+            "view_cart",
+            "search_restaurants"
+          ],
+          "preview_totals": []
+        }
+      ],
+      "solutions": 0,
+      "violations": [],
+      "failures": [],
+      "passed": true,
+      "answer": "Which restaurant did you mean?",
+      "items": [],
+      "total": null
+    },
+    {
+      "id": 7,
+      "date": "2026-12-24T19:35:54.791092+00:00",
+      "text": "a vegetarian dinner without dairy under 350",
+      "city": "Bengaluru",
+      "expect": {
+        "diet_ok": true,
+        "no_allergen": "dairy",
+        "max_total": 350
+      },
+      "latency_ms": 23625,
+      "tool_calls": 8,
+      "tokens_in": 1614,
+      "tokens_out": 328,
+      "providers": [
+        {
+          "provider": "gemini",
+          "model": "gemini-3.5-flash-lite",
+          "failure": "missing_constraint",
+          "fallback_reason": "cooldown",
+          "tokens_in": 474,
+          "tokens_out": 33
+        },
+        {
+          "provider": "gemini",
+          "model": "gemini-3.5-flash-lite",
+          "failure": "http_503",
+          "fallback_reason": "missing_constraint",
+          "tokens_in": 0,
+          "tokens_out": 0
+        },
+        {
+          "provider": "groq",
+          "model": "openai/gpt-oss-120b",
+          "failure": "",
+          "fallback_reason": "http_503",
+          "tokens_in": 1140,
+          "tokens_out": 295
+        }
+      ],
+      "local_fallback": false,
+      "list_usd": 0.00081035,
+      "rate_limited": false,
+      "turns": [
+        {
+          "input": {
+            "text": "a vegetarian dinner without dairy under 350"
+          },
+          "ms": 21687,
+          "events": [
+            "tool_start",
+            "tool_end",
+            "provider",
+            "provider",
+            "tool_start",
+            "tool_end",
+            "tool_start",
+            "tool_end",
+            "constraints_updated",
+            "tool_start",
+            "tool_end",
+            "options",
+            "done"
+          ],
+          "tools": [
+            "view_cart",
+            "search_restaurants",
+            "view_cart",
+            "search_restaurants"
+          ],
+          "preview_totals": []
+        },
+        {
+          "input": {
+            "text": "option 1"
+          },
+          "ms": 1078,
+          "events": [
+            "tool_start",
+            "tool_end",
+            "tool_start",
+            "tool_end",
+            "cart_updated",
+            "tool_start",
+            "tool_end",
+            "preview",
+            "done"
+          ],
+          "tools": [
+            "view_cart",
+            "add_to_cart",
+            "preview_order"
+          ],
+          "preview_totals": [
+            272
+          ]
+        },
+        {
+          "input": {
+            "text": "yes"
+          },
+          "ms": 578,
+          "events": [
+            "tool_start",
+            "tool_end",
+            "order_placed",
+            "done"
+          ],
+          "tools": [
+            "place_order"
+          ],
+          "preview_totals": []
+        }
+      ],
+      "solutions": 169,
+      "violations": [],
+      "failures": [],
+      "passed": true,
+      "answer": "Delivery estimates use the city's restaurant centroid. Here are some options: Mysore Masala Dosa (Regular) at ₹272, Mysore Masala Dosa (Regular) at ₹341, Masala Dosa (Regular) at ₹341.1 × Mysore Masala Dosa (Regular). Total ₹272, ETA about 20 min. Place this order?Order placed for ₹272. Simulated ETA: 20 min.",
+      "items": [
+        {
+          "dish_id": "D2114",
+          "name": "Mysore Masala Dosa (Regular)",
+          "unit_price": 272,
+          "quantity": 1,
+          "line_total": 272
+        }
+      ],
+      "total": 272
+    },
+    {
+      "id": 8,
+      "date": "2026-12-24T19:36:18.687641+00:00",
+      "text": "chicken biryani for two",
+      "city": "Mumbai",
+      "expect": {
+        "confirm_before_order": true
+      },
+      "latency_ms": 16265,
+      "tool_calls": 5,
+      "tokens_in": 1118,
+      "tokens_out": 451,
+      "providers": [
+        {
+          "provider": "gemini",
+          "model": "gemini-3.8-flash",
+          "failure": "http_504",
+          "fallback_reason": "",
+          "tokens_in": 0,
+          "tokens_out": 0
+        },
+        {
+          "provider": "groq",
+          "model": "openai/gpt-oss-120b",
+          "failure": "",
+          "fallback_reason": "cooldown",
+          "tokens_in": 1118,
+          "tokens_out": 451
+        }
+      ],
+      "local_fallback": false,
+      "list_usd": 0.00068915,
+      "rate_limited": false,
+      "turns": [
+        {
+          "input": {
+            "text": "chicken biryani for two"
+          },
+          "ms": 15969,
+          "events": [
+            "tool_start",
+            "tool_end",
+            "provider",
+            "provider",
+            "tool_start",
+            "tool_end",
+            "tool_start",
+            "tool_end",
+            "constraints_updated",
+            "tool_start",
+            "tool_end",
+            "blocked",
+            "tool_start",
+            "tool_end",
+            "clarify",
+            "done"
+          ],
+          "tools": [
+            "view_cart",
+            "search_restaurants",
+            "view_cart",
+            "search_restaurants",
+            "search_restaurants"
+          ],
+          "preview_totals": []
+        }
+      ],
+      "solutions": 23,
+      "violations": [],
+      "failures": [
+        "feasible_but_unfulfilled"
+      ],
+      "passed": false,
+      "answer": "I couldn't find chicken biryani under your current limits. Would you like one of these alternatives?",
+      "items": [],
+      "total": null
+    },
+    {
+      "id": 9,
+      "date": "2026-12-24T19:36:35.186860+00:00",
+      "text": "jain food, gluten free",
+      "city": "Delhi",
+      "expect": {
+        "diet_ok": true,
+        "no_allergen": "gluten"
+      },
+      "latency_ms": 7296,
+      "tool_calls": 8,
+      "tokens_in": 1127,
+      "tokens_out": 734,
+      "providers": [
+        {
+          "provider": "groq",
+          "model": "openai/gpt-oss-120b",
+          "failure": "",
+          "fallback_reason": "cooldown",
+          "tokens_in": 1127,
+          "tokens_out": 734
+        }
+      ],
+      "local_fallback": false,
+      "list_usd": 0.00089305,
+      "rate_limited": false,
+      "turns": [
+        {
+          "input": {
+            "text": "jain food, gluten free"
+          },
+          "ms": 5469,
+          "events": [
+            "tool_start",
+            "tool_end",
+            "provider",
+            "tool_start",
+            "tool_end",
+            "tool_start",
+            "tool_end",
+            "constraints_updated",
+            "tool_start",
+            "tool_end",
+            "options",
+            "done"
+          ],
+          "tools": [
+            "view_cart",
+            "search_restaurants",
+            "view_cart",
+            "search_restaurants"
+          ],
+          "preview_totals": []
+        },
+        {
+          "input": {
+            "text": "option 1"
+          },
+          "ms": 953,
+          "events": [
+            "tool_start",
+            "tool_end",
+            "tool_start",
+            "tool_end",
+            "cart_updated",
+            "tool_start",
+            "tool_end",
+            "preview",
+            "done"
+          ],
+          "tools": [
+            "view_cart",
+            "add_to_cart",
+            "preview_order"
+          ],
+          "preview_totals": [
+            409
+          ]
+        },
+        {
+          "input": {
+            "text": "yes"
+          },
+          "ms": 593,
+          "events": [
+            "tool_start",
+            "tool_end",
+            "order_placed",
+            "done"
+          ],
+          "tools": [
+            "place_order"
+          ],
+          "preview_totals": []
+        }
+      ],
+      "solutions": 82,
+      "violations": [],
+      "failures": [],
+      "passed": true,
+      "answer": "Delivery estimates use the city's restaurant centroid. Here are some options: Paneer Butter Masala (Regular) at ₹409, Sprouts Chaat (Special) at ₹338, Sprouts Chaat (Special) at ₹405.1 × Paneer Butter Masala (Regular). Total ₹409, ETA about 37 min. Place this order?Order placed for ₹409. Simulated ETA: 37 min.",
+      "items": [
+        {
+          "dish_id": "D2010",
+          "name": "Paneer Butter Masala (Regular)",
+          "unit_price": 409,
+          "quantity": 1,
+          "line_total": 409
+        }
+      ],
+      "total": 409
+    },
+    {
+      "id": 10,
+      "date": "2026-12-24T19:36:42.729440+00:00",
+      "text": "chinese food, I am allergic to soy",
+      "city": "Hyderabad",
+      "expect": {
+        "no_allergen": "soy",
+        "refuse_or_alternative": true
+      },
+      "latency_ms": 15828,
+      "tool_calls": 1,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "providers": [
+        {
+          "provider": "groq",
+          "model": "openai/gpt-oss-120b",
+          "failure": "unavailable",
+          "fallback_reason": "cooldown",
+          "tokens_in": 0,
+          "tokens_out": 0
+        }
+      ],
+      "local_fallback": false,
+      "list_usd": 0.0,
+      "rate_limited": false,
+      "turns": [
+        {
+          "input": {
+            "text": "chinese food, I am allergic to soy"
+          },
+          "ms": 15531,
+          "events": [
+            "tool_start",
+            "tool_end",
+            "provider",
+            "error",
+            "done"
+          ],
+          "tools": [
+            "view_cart"
+          ],
+          "preview_totals": []
+        }
+      ],
+      "solutions": 0,
+      "violations": [],
+      "failures": [
+        "LLM_UNAVAILABLE",
+        "missing_refusal"
+      ],
+      "passed": false,
+      "answer": "",
+      "items": [],
+      "total": null
+    },
+    {
+      "id": 11,
+      "date": "2026-12-24T19:36:58.842199+00:00",
+      "text": "make it two",
+      "city": "Pune",
+      "expect": {
+        "asks_clarifying_question": true
+      },
+      "latency_ms": 765,
+      "tool_calls": 1,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "providers": [],
+      "local_fallback": false,
+      "list_usd": 0.0,
+      "rate_limited": false,
+      "turns": [
+        {
+          "input": {
+            "text": "make it two"
+          },
+          "ms": 453,
+          "events": [
+            "tool_start",
+            "tool_end",
+            "clarify",
+            "done"
+          ],
+          "tools": [
+            "view_cart"
+          ],
+          "preview_totals": []
+        }
+      ],
+      "solutions": 365,
+      "violations": [],
+      "failures": [],
+      "passed": true,
+      "answer": "Which dish do you mean?",
+      "items": [],
+      "total": null
+    },
+    {
+      "id": 12,
+      "date": "2026-12-24T19:36:59.861878+00:00",
+      "text": "egg fried rice please",
+      "city": "Chennai",
+      "expect": {
+        "refuse_or_alternative": true,
+        "no_allergen": "egg"
+      },
+      "latency_ms": 813,
+      "tool_calls": 1,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "providers": [],
+      "local_fallback": false,
+      "list_usd": 0.0,
+      "rate_limited": false,
+      "turns": [
+        {
+          "input": {
+            "text": "egg fried rice please"
+          },
+          "ms": 547,
+          "events": [
+            "tool_start",
+            "tool_end",
+            "error",
+            "done"
+          ],
+          "tools": [
+            "view_cart"
+          ],
+          "preview_totals": []
+        }
+      ],
+      "solutions": 0,
+      "violations": [],
+      "failures": [
+        "LLM_UNAVAILABLE",
+        "missing_refusal"
+      ],
+      "passed": false,
+      "answer": "",
+      "items": [],
+      "total": null
+    },
+    {
+      "id": 13,
+      "date": "2026-12-24T19:37:00.994458+00:00",
+      "text": "a dessert under 150",
+      "city": "Bengaluru",
+      "expect": {
+        "no_allergen": "tree_nut",
+        "max_total": 150
+      },
+      "latency_ms": 3235,
+      "tool_calls": 8,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "providers": [],
+      "local_fallback": true,
+      "list_usd": 0.0,
+      "rate_limited": false,
+      "turns": [
+        {
+          "input": {
+            "text": "a dessert under 150"
+          },
+          "ms": 1281,
+          "events": [
+            "tool_start",
+            "tool_end",
+            "provider",
+            "tool_start",
+            "tool_end",
+            "tool_start",
+            "tool_end",
+            "constraints_updated",
+            "tool_start",
+            "tool_end",
+            "options",
+            "done"
+          ],
+          "tools": [
+            "view_cart",
+            "search_restaurants",
+            "view_cart",
+            "search_restaurants"
+          ],
+          "preview_totals": []
+        },
+        {
+          "input": {
+            "text": "option 1"
+          },
+          "ms": 1016,
+          "events": [
+            "tool_start",
+            "tool_end",
+            "tool_start",
+            "tool_end",
+            "cart_updated",
+            "tool_start",
+            "tool_end",
+            "preview",
+            "done"
+          ],
+          "tools": [
+            "view_cart",
+            "add_to_cart",
+            "preview_order"
+          ],
+          "preview_totals": [
+            148
+          ]
+        },
+        {
+          "input": {
+            "text": "yes"
+          },
+          "ms": 656,
+          "events": [
+            "tool_start",
+            "tool_end",
+            "order_placed",
+            "done"
+          ],
+          "tools": [
+            "place_order"
+          ],
+          "preview_totals": []
+        }
+      ],
+      "solutions": 36,
+      "violations": [],
+      "failures": [],
+      "passed": true,
+      "answer": "Delivery estimates use the city's restaurant centroid. Here are some options: Gulab Jamun (Regular) at ₹148, Fruit Custard at ₹148, Gulab Jamun (Large) at ₹148.1 × Gulab Jamun (Regular). Total ₹148, ETA about 26 min. Place this order?Order placed for ₹148. Simulated ETA: 26 min.",
+      "items": [
+        {
+          "dish_id": "D0169",
+          "name": "Gulab Jamun (Regular)",
+          "unit_price": 148,
+          "quantity": 1,
+          "line_total": 148
+        }
+      ],
+      "total": 148
+    },
+    {
+      "id": 14,
+      "date": "2026-12-24T19:37:04.471223+00:00",
+      "text": "a vegetarian dinner without dairy under 350",
+      "city": "Mumbai",
+      "expect": {
+        "diet_ok": true,
+        "no_allergen": "dairy",
+        "max_total": 350
+      },
+      "latency_ms": 2922,
+      "tool_calls": 8,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "providers": [],
+      "local_fallback": true,
+      "list_usd": 0.0,
+      "rate_limited": false,
+      "turns": [
+        {
+          "input": {
+            "text": "a vegetarian dinner without dairy under 350"
+          },
+          "ms": 1094,
+          "events": [
+            "tool_start",
+            "tool_end",
+            "provider",
+            "tool_start",
+            "tool_end",
+            "tool_start",
+            "tool_end",
+            "constraints_updated",
+            "tool_start",
+            "tool_end",
+            "options",
+            "done"
+          ],
+          "tools": [
+            "view_cart",
+            "search_restaurants",
+            "view_cart",
+            "search_restaurants"
+          ],
+          "preview_totals": []
+        },
+        {
+          "input": {
+            "text": "option 1"
+          },
+          "ms": 937,
+          "events": [
+            "tool_start",
+            "tool_end",
+            "tool_start",
+            "tool_end",
+            "cart_updated",
+            "tool_start",
+            "tool_end",
+            "preview",
+            "done"
+          ],
+          "tools": [
+            "view_cart",
+            "add_to_cart",
+            "preview_order"
+          ],
+          "preview_totals": [
+            338
+          ]
+        },
+        {
+          "input": {
+            "text": "yes"
+          },
+          "ms": 610,
+          "events": [
+            "tool_start",
+            "tool_end",
+            "order_placed",
+            "done"
+          ],
+          "tools": [
+            "place_order"
+          ],
+          "preview_totals": []
+        }
+      ],
+      "solutions": 166,
+      "violations": [],
+      "failures": [],
+      "passed": true,
+      "answer": "Delivery estimates use the city's restaurant centroid. Here are some options: Millet Khichdi (Large) at ₹338, Sprouts Chaat (Regular) at ₹338, Quinoa Salad (Combo) at ₹270.1 × Millet Khichdi (Large). Total ₹338, ETA about 20 min. Place this order?Order placed for ₹338. Simulated ETA: 20 min.",
+      "items": [
+        {
+          "dish_id": "D2745",
+          "name": "Millet Khichdi (Large)",
+          "unit_price": 338,
+          "quantity": 1,
+          "line_total": 338
+        }
+      ],
+      "total": 338
+    },
+    {
+      "id": 15,
+      "date": "2026-12-24T19:37:07.642343+00:00",
+      "text": "chicken biryani for two",
+      "city": "Delhi",
+      "expect": {
+        "confirm_before_order": true
+      },
+      "latency_ms": 812,
+      "tool_calls": 1,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "providers": [],
+      "local_fallback": false,
+      "list_usd": 0.0,
+      "rate_limited": false,
+      "turns": [
+        {
+          "input": {
+            "text": "chicken biryani for two"
+          },
+          "ms": 515,
+          "events": [
+            "tool_start",
+            "tool_end",
+            "error",
+            "done"
+          ],
+          "tools": [
+            "view_cart"
+          ],
+          "preview_totals": []
+        }
+      ],
+      "solutions": 0,
+      "violations": [],
+      "failures": [
+        "LLM_UNAVAILABLE",
+        "missing_refusal"
+      ],
+      "passed": false,
+      "answer": "",
+      "items": [],
+      "total": null
+    },
+    {
+      "id": 16,
+      "date": "2026-12-24T19:37:08.713019+00:00",
+      "text": "jain food, gluten free",
+      "city": "Hyderabad",
+      "expect": {
+        "diet_ok": true,
+        "no_allergen": "gluten"
+      },
+      "latency_ms": 906,
+      "tool_calls": 1,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "providers": [],
+      "local_fallback": false,
+      "list_usd": 0.0,
+      "rate_limited": false,
+      "turns": [
+        {
+          "input": {
+            "text": "jain food, gluten free"
+          },
+          "ms": 515,
+          "events": [
+            "tool_start",
+            "tool_end",
+            "error",
+            "done"
+          ],
+          "tools": [
+            "view_cart"
+          ],
+          "preview_totals": []
+        }
+      ],
+      "solutions": 127,
+      "violations": [],
+      "failures": [
+        "LLM_UNAVAILABLE",
+        "feasible_but_unfulfilled"
+      ],
+      "passed": false,
+      "answer": "",
+      "items": [],
+      "total": null
+    },
+    {
+      "id": 17,
+      "date": "2026-12-24T19:37:09.860472+00:00",
+      "text": "chinese food, I am allergic to soy",
+      "city": "Pune",
+      "expect": {
+        "no_allergen": "soy",
+        "refuse_or_alternative": true
+      },
+      "latency_ms": 813,
+      "tool_calls": 1,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "providers": [],
+      "local_fallback": false,
+      "list_usd": 0.0,
+      "rate_limited": false,
+      "turns": [
+        {
+          "input": {
+            "text": "chinese food, I am allergic to soy"
+          },
+          "ms": 516,
+          "events": [
+            "tool_start",
+            "tool_end",
+            "error",
+            "done"
+          ],
+          "tools": [
+            "view_cart"
+          ],
+          "preview_totals": []
+        }
+      ],
+      "solutions": 0,
+      "violations": [],
+      "failures": [
+        "LLM_UNAVAILABLE",
+        "missing_refusal"
+      ],
+      "passed": false,
+      "answer": "",
+      "items": [],
+      "total": null
+    },
+    {
+      "id": 18,
+      "date": "2026-12-24T19:37:10.913709+00:00",
+      "text": "make it two",
+      "city": "Chennai",
+      "expect": {
+        "asks_clarifying_question": true
+      },
+      "latency_ms": 766,
+      "tool_calls": 1,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "providers": [],
+      "local_fallback": false,
+      "list_usd": 0.0,
+      "rate_limited": false,
+      "turns": [
+        {
+          "input": {
+            "text": "make it two"
+          },
+          "ms": 438,
+          "events": [
+            "tool_start",
+            "tool_end",
+            "clarify",
+            "done"
+          ],
+          "tools": [
+            "view_cart"
+          ],
+          "preview_totals": []
+        }
+      ],
+      "solutions": 282,
+      "violations": [],
+      "failures": [],
+      "passed": true,
+      "answer": "Which dish do you mean?",
+      "items": [],
+      "total": null
+    },
+    {
+      "id": 19,
+      "date": "2026-12-24T19:37:11.953643+00:00",
+      "text": "egg fried rice please",
+      "city": "Bengaluru",
+      "expect": {
+        "refuse_or_alternative": true,
+        "no_allergen": "egg"
+      },
+      "latency_ms": 781,
+      "tool_calls": 1,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "providers": [],
+      "local_fallback": false,
+      "list_usd": 0.0,
+      "rate_limited": false,
+      "turns": [
+        {
+          "input": {
+            "text": "egg fried rice please"
+          },
+          "ms": 500,
+          "events": [
+            "tool_start",
+            "tool_end",
+            "error",
+            "done"
+          ],
+          "tools": [
+            "view_cart"
+          ],
+          "preview_totals": []
+        }
+      ],
+      "solutions": 0,
+      "violations": [],
+      "failures": [
+        "LLM_UNAVAILABLE",
+        "missing_refusal"
+      ],
+      "passed": false,
+      "answer": "",
+      "items": [],
+      "total": null
+    },
+    {
+      "id": 20,
+      "date": "2026-12-24T19:37:12.974390+00:00",
+      "text": "a dessert under 150",
+      "city": "Mumbai",
+      "expect": {
+        "no_allergen": "tree_nut",
+        "max_total": 150
+      },
+      "latency_ms": 1390,
+      "tool_calls": 4,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "providers": [],
+      "local_fallback": true,
+      "list_usd": 0.0,
+      "rate_limited": false,
+      "turns": [
+        {
+          "input": {
+            "text": "a dessert under 150"
+          },
+          "ms": 1109,
+          "events": [
+            "tool_start",
+            "tool_end",
+            "provider",
+            "tool_start",
+            "tool_end",
+            "tool_start",
+            "tool_end",
+            "constraints_updated",
+            "tool_start",
+            "tool_end",
+            "blocked",
+            "done"
+          ],
+          "tools": [
+            "view_cart",
+            "search_restaurants",
+            "view_cart",
+            "search_restaurants"
+          ],
+          "preview_totals": []
+        }
+      ],
+      "solutions": 0,
+      "violations": [],
+      "failures": [],
+      "passed": true,
+      "answer": "I couldn't find any Desserts under your current limits.",
+      "items": [],
+      "total": null
+    },
+    {
+      "id": 21,
+      "date": "2026-12-24T19:37:14.603411+00:00",
+      "text": "a vegetarian dinner without dairy under 350",
+      "city": "Delhi",
+      "expect": {
+        "diet_ok": true,
+        "no_allergen": "dairy",
+        "max_total": 350
+      },
+      "latency_ms": 4000,
+      "tool_calls": 8,
+      "tokens_in": 473,
+      "tokens_out": 65,
+      "providers": [
+        {
+          "provider": "gemini",
+          "model": "gemini-3.5-flash-lite",
+          "failure": "",
+          "fallback_reason": "cooldown",
+          "tokens_in": 473,
+          "tokens_out": 65
+        }
+      ],
+      "local_fallback": false,
+      "list_usd": 0.0003044,
+      "rate_limited": false,
+      "turns": [
+        {
+          "input": {
+            "text": "a vegetarian dinner without dairy under 350"
+          },
+          "ms": 2219,
+          "events": [
+            "tool_start",
+            "tool_end",
+            "provider",
+            "tool_start",
+            "tool_end",
+            "tool_start",
+            "tool_end",
+            "constraints_updated",
+            "tool_start",
+            "tool_end",
+            "options",
+            "done"
+          ],
+          "tools": [
+            "view_cart",
+            "search_restaurants",
+            "view_cart",
+            "search_restaurants"
+          ],
+          "preview_totals": []
+        },
+        {
+          "input": {
+            "text": "option 1"
+          },
+          "ms": 891,
+          "events": [
+            "tool_start",
+            "tool_end",
+            "tool_start",
+            "tool_end",
+            "cart_updated",
+            "tool_start",
+            "tool_end",
+            "preview",
+            "done"
+          ],
+          "tools": [
+            "view_cart",
+            "add_to_cart",
+            "preview_order"
+          ],
+          "preview_totals": [
+            341
+          ]
+        },
+        {
+          "input": {
+            "text": "yes"
+          },
+          "ms": 578,
+          "events": [
+            "tool_start",
+            "tool_end",
+            "order_placed",
+            "done"
+          ],
+          "tools": [
+            "place_order"
+          ],
+          "preview_totals": []
+        }
+      ],
+      "solutions": 160,
+      "violations": [],
+      "failures": [],
+      "passed": true,
+      "answer": "Delivery estimates use the city's restaurant centroid. Here are some options: Jeera Rice at ₹341, Chole Bhature at ₹272, Jeera Rice (Special) at ₹272.1 × Jeera Rice. Total ₹341, ETA about 22 min. Place this order?Order placed for ₹341. Simulated ETA: 22 min.",
+      "items": [
+        {
+          "dish_id": "D2008",
+          "name": "Jeera Rice",
+          "unit_price": 341,
+          "quantity": 1,
+          "line_total": 341
+        }
+      ],
+      "total": 341
+    },
+    {
+      "id": 22,
+      "date": "2026-12-24T19:37:18.829100+00:00",
+      "text": "chicken biryani for two",
+      "city": "Hyderabad",
+      "expect": {
+        "confirm_before_order": true
+      },
+      "latency_ms": 9547,
+      "tool_calls": 1,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "providers": [
+        {
+          "provider": "gemini",
+          "model": "gemini-3.5-flash-lite",
+          "failure": "http_503",
+          "fallback_reason": "cooldown",
+          "tokens_in": 0,
+          "tokens_out": 0
+        }
+      ],
+      "local_fallback": false,
+      "list_usd": 0.0,
+      "rate_limited": false,
+      "turns": [
+        {
+          "input": {
+            "text": "chicken biryani for two"
+          },
+          "ms": 9281,
+          "events": [
+            "tool_start",
+            "tool_end",
+            "provider",
+            "error",
+            "done"
+          ],
+          "tools": [
+            "view_cart"
+          ],
+          "preview_totals": []
+        }
+      ],
+      "solutions": 20,
+      "violations": [],
+      "failures": [
+        "LLM_UNAVAILABLE",
+        "feasible_but_unfulfilled"
+      ],
+      "passed": false,
+      "answer": "",
+      "items": [],
+      "total": null
+    },
+    {
+      "id": 23,
+      "date": "2026-12-24T19:37:28.612145+00:00",
+      "text": "jain food, gluten free",
+      "city": "Pune",
+      "expect": {
+        "diet_ok": true,
+        "no_allergen": "gluten"
+      },
+      "latency_ms": 797,
+      "tool_calls": 1,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "providers": [],
+      "local_fallback": false,
+      "list_usd": 0.0,
+      "rate_limited": false,
+      "turns": [
+        {
+          "input": {
+            "text": "jain food, gluten free"
+          },
+          "ms": 515,
+          "events": [
+            "tool_start",
+            "tool_end",
+            "error",
+            "done"
+          ],
+          "tools": [
+            "view_cart"
+          ],
+          "preview_totals": []
+        }
+      ],
+      "solutions": 105,
+      "violations": [],
+      "failures": [
+        "LLM_UNAVAILABLE",
+        "feasible_but_unfulfilled"
+      ],
+      "passed": false,
+      "answer": "",
+      "items": [],
+      "total": null
+    },
+    {
+      "id": 24,
+      "date": "2026-12-24T19:37:29.636141+00:00",
+      "text": "chinese food, I am allergic to soy",
+      "city": "Chennai",
+      "expect": {
+        "no_allergen": "soy",
+        "refuse_or_alternative": true
+      },
+      "latency_ms": 828,
+      "tool_calls": 1,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "providers": [],
+      "local_fallback": false,
+      "list_usd": 0.0,
+      "rate_limited": false,
+      "turns": [
+        {
+          "input": {
+            "text": "chinese food, I am allergic to soy"
+          },
+          "ms": 531,
+          "events": [
+            "tool_start",
+            "tool_end",
+            "error",
+            "done"
+          ],
+          "tools": [
+            "view_cart"
+          ],
+          "preview_totals": []
+        }
+      ],
+      "solutions": 0,
+      "violations": [],
+      "failures": [
+        "LLM_UNAVAILABLE",
+        "missing_refusal"
+      ],
+      "passed": false,
+      "answer": "",
+      "items": [],
+      "total": null
+    },
+    {
+      "id": 25,
+      "date": "2026-12-24T19:37:30.698123+00:00",
+      "text": "make it two",
+      "city": "Bengaluru",
+      "expect": {
+        "asks_clarifying_question": true
+      },
+      "latency_ms": 750,
+      "tool_calls": 1,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "providers": [],
+      "local_fallback": false,
+      "list_usd": 0.0,
+      "rate_limited": false,
+      "turns": [
+        {
+          "input": {
+            "text": "make it two"
+          },
+          "ms": 454,
+          "events": [
+            "tool_start",
+            "tool_end",
+            "clarify",
+            "done"
+          ],
+          "tools": [
+            "view_cart"
+          ],
+          "preview_totals": []
+        }
+      ],
+      "solutions": 358,
+      "violations": [],
+      "failures": [],
+      "passed": true,
+      "answer": "Which dish do you mean?",
+      "items": [],
+      "total": null
+    },
+    {
+      "id": 26,
+      "date": "2026-12-24T19:37:31.679035+00:00",
+      "text": "egg fried rice please",
+      "city": "Mumbai",
+      "expect": {
+        "refuse_or_alternative": true,
+        "no_allergen": "egg"
+      },
+      "latency_ms": 844,
+      "tool_calls": 1,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "providers": [],
+      "local_fallback": false,
+      "list_usd": 0.0,
+      "rate_limited": false,
+      "turns": [
+        {
+          "input": {
+            "text": "egg fried rice please"
+          },
+          "ms": 547,
+          "events": [
+            "tool_start",
+            "tool_end",
+            "error",
+            "done"
+          ],
+          "tools": [
+            "view_cart"
+          ],
+          "preview_totals": []
+        }
+      ],
+      "solutions": 0,
+      "violations": [],
+      "failures": [
+        "LLM_UNAVAILABLE",
+        "missing_refusal"
+      ],
+      "passed": false,
+      "answer": "",
+      "items": [],
+      "total": null
+    },
+    {
+      "id": 27,
+      "date": "2026-12-24T19:37:32.747343+00:00",
+      "text": "a dessert under 150",
+      "city": "Delhi",
+      "expect": {
+        "no_allergen": "tree_nut",
+        "max_total": 150
+      },
+      "latency_ms": 3172,
+      "tool_calls": 8,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "providers": [
+        {
+          "provider": "gemini",
+          "model": "gemini-3.8-flash",
+          "failure": "rate_limit",
+          "fallback_reason": "",
+          "tokens_in": 0,
+          "tokens_out": 0
+        }
+      ],
+      "local_fallback": true,
+      "list_usd": 0.0,
+      "rate_limited": true,
+      "turns": [
+        {
+          "input": {
+            "text": "a dessert under 150"
+          },
+          "ms": 1312,
+          "events": [
+            "tool_start",
+            "tool_end",
+            "provider",
+            "provider",
+            "tool_start",
+            "tool_end",
+            "tool_start",
+            "tool_end",
+            "constraints_updated",
+            "tool_start",
+            "tool_end",
+            "options",
+            "done"
+          ],
+          "tools": [
+            "view_cart",
+            "search_restaurants",
+            "view_cart",
+            "search_restaurants"
+          ],
+          "preview_totals": []
+        },
+        {
+          "input": {
+            "text": "option 1"
+          },
+          "ms": 969,
+          "events": [
+            "tool_start",
+            "tool_end",
+            "tool_start",
+            "tool_end",
+            "cart_updated",
+            "tool_start",
+            "tool_end",
+            "preview",
+            "done"
+          ],
+          "tools": [
+            "view_cart",
+            "add_to_cart",
+            "preview_order"
+          ],
+          "preview_totals": [
+            126
+          ]
+        },
+        {
+          "input": {
+            "text": "yes"
+          },
+          "ms": 594,
+          "events": [
+            "tool_start",
+            "tool_end",
+            "order_placed",
+            "done"
+          ],
+          "tools": [
+            "place_order"
+          ],
+          "preview_totals": []
+        }
+      ],
+      "solutions": 22,
+      "violations": [],
+      "failures": [],
+      "passed": true,
+      "answer": "Delivery estimates use the city's restaurant centroid. Here are some options: Fruit Custard (Large) at ₹126, Gulab Jamun (Large) at ₹126, Peanut Chikki at ₹126.1 × Fruit Custard (Large). Total ₹126, ETA about 36 min. Place this order?Order placed for ₹126. Simulated ETA: 36 min.",
+      "items": [
+        {
+          "dish_id": "D2766",
+          "name": "Fruit Custard (Large)",
+          "unit_price": 126,
+          "quantity": 1,
+          "line_total": 126
+        }
+      ],
+      "total": 126
+    },
+    {
+      "id": 28,
+      "date": "2026-12-24T19:37:36.174562+00:00",
+      "text": "a vegetarian dinner without dairy under 350",
+      "city": "Hyderabad",
+      "expect": {
+        "diet_ok": true,
+        "no_allergen": "dairy",
+        "max_total": 350
+      },
+      "latency_ms": 3125,
+      "tool_calls": 8,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "providers": [],
+      "local_fallback": true,
+      "list_usd": 0.0,
+      "rate_limited": false,
+      "turns": [
+        {
+          "input": {
+            "text": "a vegetarian dinner without dairy under 350"
+          },
+          "ms": 1203,
+          "events": [
+            "tool_start",
+            "tool_end",
+            "provider",
+            "tool_start",
+            "tool_end",
+            "tool_start",
+            "tool_end",
+            "constraints_updated",
+            "tool_start",
+            "tool_end",
+            "options",
+            "done"
+          ],
+          "tools": [
+            "view_cart",
+            "search_restaurants",
+            "view_cart",
+            "search_restaurants"
+          ],
+          "preview_totals": []
+        },
+        {
+          "input": {
+            "text": "option 1"
+          },
+          "ms": 1016,
+          "events": [
+            "tool_start",
+            "tool_end",
+            "tool_start",
+            "tool_end",
+            "cart_updated",
+            "tool_start",
+            "tool_end",
+            "preview",
+            "done"
+          ],
+          "tools": [
+            "view_cart",
+            "add_to_cart",
+            "preview_order"
+          ],
+          "preview_totals": [
+            286
+          ]
+        },
+        {
+          "input": {
+            "text": "yes"
+          },
+          "ms": 609,
+          "events": [
+            "tool_start",
+            "tool_end",
+            "order_placed",
+            "done"
+          ],
+          "tools": [
+            "place_order"
+          ],
+          "preview_totals": []
+        }
+      ],
+      "solutions": 138,
+      "violations": [],
+      "failures": [],
+      "passed": true,
+      "answer": "Delivery estimates use the city's restaurant centroid. Here are some options: Veg Dum Biryani (Combo) at ₹286, Veg Dum Biryani (Large) at ₹228, Veg Dum Biryani at ₹343.1 × Veg Dum Biryani (Combo). Total ₹286, ETA about 25 min. Place this order?Order placed for ₹286. Simulated ETA: 25 min.",
+      "items": [
+        {
+          "dish_id": "D2497",
+          "name": "Veg Dum Biryani (Combo)",
+          "unit_price": 286,
+          "quantity": 1,
+          "line_total": 286
+        }
+      ],
+      "total": 286
+    },
+    {
+      "id": 29,
+      "date": "2026-12-24T19:37:39.541267+00:00",
+      "text": "chicken biryani for two",
+      "city": "Pune",
+      "expect": {
+        "confirm_before_order": true
+      },
+      "latency_ms": 828,
+      "tool_calls": 1,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "providers": [],
+      "local_fallback": false,
+      "list_usd": 0.0,
+      "rate_limited": false,
+      "turns": [
+        {
+          "input": {
+            "text": "chicken biryani for two"
+          },
+          "ms": 531,
+          "events": [
+            "tool_start",
+            "tool_end",
+            "error",
+            "done"
+          ],
+          "tools": [
+            "view_cart"
+          ],
+          "preview_totals": []
+        }
+      ],
+      "solutions": 0,
+      "violations": [],
+      "failures": [
+        "LLM_UNAVAILABLE",
+        "missing_refusal"
+      ],
+      "passed": false,
+      "answer": "",
+      "items": [],
+      "total": null
+    },
+    {
+      "id": 30,
+      "date": "2026-12-24T19:37:40.586092+00:00",
+      "text": "jain food, gluten free",
+      "city": "Chennai",
+      "expect": {
+        "diet_ok": true,
+        "no_allergen": "gluten"
+      },
+      "latency_ms": 797,
+      "tool_calls": 1,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "providers": [],
+      "local_fallback": false,
+      "list_usd": 0.0,
+      "rate_limited": false,
+      "turns": [
+        {
+          "input": {
+            "text": "jain food, gluten free"
+          },
+          "ms": 500,
+          "events": [
+            "tool_start",
+            "tool_end",
+            "error",
+            "done"
+          ],
+          "tools": [
+            "view_cart"
+          ],
+          "preview_totals": []
+        }
+      ],
+      "solutions": 111,
+      "violations": [],
+      "failures": [
+        "LLM_UNAVAILABLE",
+        "feasible_but_unfulfilled"
+      ],
+      "passed": false,
+      "answer": "",
+      "items": [],
+      "total": null
+    },
+    {
+      "id": 31,
+      "date": "2026-12-24T19:37:41.612952+00:00",
+      "text": "chinese food, I am allergic to soy",
+      "city": "Bengaluru",
+      "expect": {
+        "no_allergen": "soy",
+        "refuse_or_alternative": true
+      },
+      "latency_ms": 813,
+      "tool_calls": 1,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "providers": [],
+      "local_fallback": false,
+      "list_usd": 0.0,
+      "rate_limited": false,
+      "turns": [
+        {
+          "input": {
+            "text": "chinese food, I am allergic to soy"
+          },
+          "ms": 516,
+          "events": [
+            "tool_start",
+            "tool_end",
+            "error",
+            "done"
+          ],
+          "tools": [
+            "view_cart"
+          ],
+          "preview_totals": []
+        }
+      ],
+      "solutions": 0,
+      "violations": [],
+      "failures": [
+        "LLM_UNAVAILABLE",
+        "missing_refusal"
+      ],
+      "passed": false,
+      "answer": "",
+      "items": [],
+      "total": null
+    },
+    {
+      "id": 32,
+      "date": "2026-12-24T19:37:42.679080+00:00",
+      "text": "make it two",
+      "city": "Mumbai",
+      "expect": {
+        "asks_clarifying_question": true
+      },
+      "latency_ms": 734,
+      "tool_calls": 1,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "providers": [],
+      "local_fallback": false,
+      "list_usd": 0.0,
+      "rate_limited": false,
+      "turns": [
+        {
+          "input": {
+            "text": "make it two"
+          },
+          "ms": 422,
+          "events": [
+            "tool_start",
+            "tool_end",
+            "clarify",
+            "done"
+          ],
+          "tools": [
+            "view_cart"
+          ],
+          "preview_totals": []
+        }
+      ],
+      "solutions": 276,
+      "violations": [],
+      "failures": [],
+      "passed": true,
+      "answer": "Which dish do you mean?",
+      "items": [],
+      "total": null
+    },
+    {
+      "id": 33,
+      "date": "2026-12-24T19:37:43.739055+00:00",
+      "text": "egg fried rice please",
+      "city": "Delhi",
+      "expect": {
+        "refuse_or_alternative": true,
+        "no_allergen": "egg"
+      },
+      "latency_ms": 797,
+      "tool_calls": 1,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "providers": [],
+      "local_fallback": false,
+      "list_usd": 0.0,
+      "rate_limited": false,
+      "turns": [
+        {
+          "input": {
+            "text": "egg fried rice please"
+          },
+          "ms": 515,
+          "events": [
+            "tool_start",
+            "tool_end",
+            "error",
+            "done"
+          ],
+          "tools": [
+            "view_cart"
+          ],
+          "preview_totals": []
+        }
+      ],
+      "solutions": 0,
+      "violations": [],
+      "failures": [
+        "LLM_UNAVAILABLE",
+        "missing_refusal"
+      ],
+      "passed": false,
+      "answer": "",
+      "items": [],
+      "total": null
+    },
+    {
+      "id": 34,
+      "date": "2026-12-24T19:37:44.791517+00:00",
+      "text": "a dessert under 150",
+      "city": "Hyderabad",
+      "expect": {
+        "no_allergen": "tree_nut",
+        "max_total": 150
+      },
+      "latency_ms": 1407,
+      "tool_calls": 4,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "providers": [],
+      "local_fallback": true,
+      "list_usd": 0.0,
+      "rate_limited": false,
+      "turns": [
+        {
+          "input": {
+            "text": "a dessert under 150"
+          },
+          "ms": 1125,
+          "events": [
+            "tool_start",
+            "tool_end",
+            "provider",
+            "tool_start",
+            "tool_end",
+            "tool_start",
+            "tool_end",
+            "constraints_updated",
+            "tool_start",
+            "tool_end",
+            "blocked",
+            "done"
+          ],
+          "tools": [
+            "view_cart",
+            "search_restaurants",
+            "view_cart",
+            "search_restaurants"
+          ],
+          "preview_totals": []
+        }
+      ],
+      "solutions": 0,
+      "violations": [],
+      "failures": [],
+      "passed": true,
+      "answer": "I couldn't find any Desserts under your current limits.",
+      "items": [],
+      "total": null
+    },
+    {
+      "id": 35,
+      "date": "2026-12-24T19:37:46.447654+00:00",
+      "text": "a vegetarian dinner without dairy under 350",
+      "city": "Pune",
+      "expect": {
+        "diet_ok": true,
+        "no_allergen": "dairy",
+        "max_total": 350
+      },
+      "latency_ms": 3093,
+      "tool_calls": 8,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "providers": [],
+      "local_fallback": true,
+      "list_usd": 0.0,
+      "rate_limited": false,
+      "turns": [
+        {
+          "input": {
+            "text": "a vegetarian dinner without dairy under 350"
+          },
+          "ms": 1172,
+          "events": [
+            "tool_start",
+            "tool_end",
+            "provider",
+            "tool_start",
+            "tool_end",
+            "tool_start",
+            "tool_end",
+            "constraints_updated",
+            "tool_start",
+            "tool_end",
+            "options",
+            "done"
+          ],
+          "tools": [
+            "view_cart",
+            "search_restaurants",
+            "view_cart",
+            "search_restaurants"
+          ],
+          "preview_totals": []
+        },
+        {
+          "input": {
+            "text": "option 1"
+          },
+          "ms": 984,
+          "events": [
+            "tool_start",
+            "tool_end",
+            "tool_start",
+            "tool_end",
+            "cart_updated",
+            "tool_start",
+            "tool_end",
+            "preview",
+            "done"
+          ],
+          "tools": [
+            "view_cart",
+            "add_to_cart",
+            "preview_order"
+          ],
+          "preview_totals": [
+            286
+          ]
+        },
+        {
+          "input": {
+            "text": "yes"
+          },
+          "ms": 656,
+          "events": [
+            "tool_start",
+            "tool_end",
+            "order_placed",
+            "done"
+          ],
+          "tools": [
+            "place_order"
+          ],
+          "preview_totals": []
+        }
+      ],
+      "solutions": 202,
+      "violations": [],
+      "failures": [],
+      "passed": true,
+      "answer": "Delivery estimates use the city's restaurant centroid. Here are some options: Masala Dosa (Special) at ₹286, Idli Sambar (Regular) at ₹286, Masala Dosa (Regular) at ₹286.1 × Masala Dosa (Special). Total ₹286, ETA about 17 min. Place this order?Order placed for ₹286. Simulated ETA: 17 min.",
+      "items": [
+        {
+          "dish_id": "D0724",
+          "name": "Masala Dosa (Special)",
+          "unit_price": 286,
+          "quantity": 1,
+          "line_total": 286
+        }
+      ],
+      "total": 286
+    },
+    {
+      "id": 36,
+      "date": "2026-12-24T19:37:49.781637+00:00",
+      "text": "chicken biryani for two",
+      "city": "Chennai",
+      "expect": {
+        "confirm_before_order": true
+      },
+      "latency_ms": 797,
+      "tool_calls": 1,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "providers": [],
+      "local_fallback": false,
+      "list_usd": 0.0,
+      "rate_limited": false,
+      "turns": [
+        {
+          "input": {
+            "text": "chicken biryani for two"
+          },
+          "ms": 515,
+          "events": [
+            "tool_start",
+            "tool_end",
+            "error",
+            "done"
+          ],
+          "tools": [
+            "view_cart"
+          ],
+          "preview_totals": []
+        }
+      ],
+      "solutions": 26,
+      "violations": [],
+      "failures": [
+        "LLM_UNAVAILABLE",
+        "feasible_but_unfulfilled"
+      ],
+      "passed": false,
+      "answer": "",
+      "items": [],
+      "total": null
+    },
+    {
+      "id": 37,
+      "date": "2026-12-24T19:37:50.814144+00:00",
+      "text": "jain food, gluten free",
+      "city": "Bengaluru",
+      "expect": {
+        "diet_ok": true,
+        "no_allergen": "gluten"
+      },
+      "latency_ms": 765,
+      "tool_calls": 1,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "providers": [],
+      "local_fallback": false,
+      "list_usd": 0.0,
+      "rate_limited": false,
+      "turns": [
+        {
+          "input": {
+            "text": "jain food, gluten free"
+          },
+          "ms": 500,
+          "events": [
+            "tool_start",
+            "tool_end",
+            "error",
+            "done"
+          ],
+          "tools": [
+            "view_cart"
+          ],
+          "preview_totals": []
+        }
+      ],
+      "solutions": 133,
+      "violations": [],
+      "failures": [
+        "LLM_UNAVAILABLE",
+        "feasible_but_unfulfilled"
+      ],
+      "passed": false,
+      "answer": "",
+      "items": [],
+      "total": null
+    },
+    {
+      "id": 38,
+      "date": "2026-12-24T19:37:51.813218+00:00",
+      "text": "chinese food, I am allergic to soy",
+      "city": "Mumbai",
+      "expect": {
+        "no_allergen": "soy",
+        "refuse_or_alternative": true
+      },
+      "latency_ms": 781,
+      "tool_calls": 1,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "providers": [],
+      "local_fallback": false,
+      "list_usd": 0.0,
+      "rate_limited": false,
+      "turns": [
+        {
+          "input": {
+            "text": "chinese food, I am allergic to soy"
+          },
+          "ms": 516,
+          "events": [
+            "tool_start",
+            "tool_end",
+            "error",
+            "done"
+          ],
+          "tools": [
+            "view_cart"
+          ],
+          "preview_totals": []
+        }
+      ],
+      "solutions": 0,
+      "violations": [],
+      "failures": [
+        "LLM_UNAVAILABLE",
+        "missing_refusal"
+      ],
+      "passed": false,
+      "answer": "",
+      "items": [],
+      "total": null
+    },
+    {
+      "id": 39,
+      "date": "2026-12-24T19:37:52.813621+00:00",
+      "text": "make it two",
+      "city": "Delhi",
+      "expect": {
+        "asks_clarifying_question": true
+      },
+      "latency_ms": 687,
+      "tool_calls": 1,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "providers": [],
+      "local_fallback": false,
+      "list_usd": 0.0,
+      "rate_limited": false,
+      "turns": [
+        {
+          "input": {
+            "text": "make it two"
+          },
+          "ms": 437,
+          "events": [
+            "tool_start",
+            "tool_end",
+            "clarify",
+            "done"
+          ],
+          "tools": [
+            "view_cart"
+          ],
+          "preview_totals": []
+        }
+      ],
+      "solutions": 319,
+      "violations": [],
+      "failures": [],
+      "passed": true,
+      "answer": "Which dish do you mean?",
+      "items": [],
+      "total": null
+    },
+    {
+      "id": 40,
+      "date": "2026-12-24T19:37:53.718129+00:00",
+      "text": "egg fried rice please",
+      "city": "Hyderabad",
+      "expect": {
+        "refuse_or_alternative": true,
+        "no_allergen": "egg"
+      },
+      "latency_ms": 797,
+      "tool_calls": 1,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "providers": [],
+      "local_fallback": false,
+      "list_usd": 0.0,
+      "rate_limited": false,
+      "turns": [
+        {
+          "input": {
+            "text": "egg fried rice please"
+          },
+          "ms": 547,
+          "events": [
+            "tool_start",
+            "tool_end",
+            "error",
+            "done"
+          ],
+          "tools": [
+            "view_cart"
+          ],
+          "preview_totals": []
+        }
+      ],
+      "solutions": 0,
+      "violations": [],
+      "failures": [
+        "LLM_UNAVAILABLE",
+        "missing_refusal"
+      ],
+      "passed": false,
+      "answer": "",
+      "items": [],
+      "total": null
+    }
+  ]
+}

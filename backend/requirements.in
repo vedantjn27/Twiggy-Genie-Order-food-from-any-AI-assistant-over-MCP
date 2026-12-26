@@ -1,0 +1,22 @@
+# Direct runtime dependencies. requirements.txt locks all transitive dependencies.
+fastapi==0.168.4
+anyio==4.16.0
+av==19.1.0
+python-multipart==0.0.37
+argon2-cffi==25.1.0
+PyJWT==2.15.1
+email-validator==2.4.0
+uvicorn==0.58.0
+pydantic==2.14.4
+pydantic-settings==2.16.4
+pymongo==4.20.3
+mcp==2.4.1
+google-genai==3.12.0
+cryptography==51.0.1
+groq==1.7.0
+httpx2==2.18.1
+# This SDK dependency is Windows-only. Keep the marker in cross-platform pins.
+pywin32==312; sys_platform == "win32"
+dnspython>=2.6,<3
+PyYAML==6.0.5
+tzdata==2026.6

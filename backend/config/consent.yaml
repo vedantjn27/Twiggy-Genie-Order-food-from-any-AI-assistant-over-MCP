@@ -1,0 +1,12 @@
+affirmations:
+  - "yes"
+  - "confirm"
+  - "place it"
+  - "place the order"
+  - "haan"
+  - "haan kar do"
+  - "theek hai order karo"
+  - "haan order kar do"
+allergy_acknowledgements:
+  - "i acknowledge the unverified allergies"
+  - "i understand the allergy warning"

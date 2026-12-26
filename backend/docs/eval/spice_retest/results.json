@@ -1,0 +1,207 @@
+{
+  "run": {
+    "git_sha": null,
+    "source_sha256": "cd766d8f06e673fad2b19545448944dbc034f2be55639e357906726191a0dc69",
+    "primary": "gemini",
+    "models": [
+      "gemini-3.8-flash",
+      "gemini-3.5-flash-lite",
+      "openai/gpt-oss-120b"
+    ],
+    "rules": {
+      "high_value_threshold": 2000,
+      "avg_speed_kmph": 22.0,
+      "road_factor": 1.3,
+      "enforce_open_hours": false,
+      "delivery_fee": 0,
+      "tax_percent": 0.0
+    },
+    "pricing": {
+      "gemini-3.8-flash": {
+        "input": 0.75,
+        "output": 3.75,
+        "from_2027": {
+          "input": 1.5,
+          "output": 7.5
+        },
+        "rpm": 5
+      },
+      "gemini-3.5-flash-lite": {
+        "input": 0.3,
+        "output": 2.5,
+        "rpm": 5
+      },
+      "openai/gpt-oss-120b": {
+        "input": 0.33,
+        "output": 0.71,
+        "rpm": 10,
+        "tpm": 8000,
+        "rpd": 100,
+        "tpd": 200000
+      }
+    },
+    "source": "local_chat_and_database"
+  },
+  "summary": {
+    "cases": 1,
+    "passed": 1,
+    "success_percent": 100.0,
+    "violations": 0,
+    "orders": 1,
+    "mean_tool_calls": 8,
+    "p50_ms": 19750,
+    "p95_ms": 19750,
+    "tokens_in": 974,
+    "tokens_out": 72,
+    "free_tier_usd": 0,
+    "list_usd": 0.000472,
+    "attempts_by_model": {
+      "gemini-3.8-flash": 1,
+      "gemini-3.5-flash-lite": 2
+    },
+    "success_by_model": {
+      "gemini-3.5-flash-lite": 1
+    },
+    "failures_by_reason": {
+      "rate_limit": 1,
+      "missing_constraint": 1
+    },
+    "fallback_attempts": 2,
+    "local_fallback_ids": [],
+    "rate_limited_ids": [
+      27
+    ],
+    "rate_limited_failures": []
+  },
+  "cases": [
+    {
+      "id": 27,
+      "date": "2026-12-24T19:44:47.493096+00:00",
+      "text": "a dessert under 150",
+      "city": "Delhi",
+      "expect": {
+        "no_allergen": "tree_nut",
+        "max_total": 150
+      },
+      "latency_ms": 19750,
+      "tool_calls": 8,
+      "tokens_in": 974,
+      "tokens_out": 72,
+      "providers": [
+        {
+          "provider": "gemini",
+          "model": "gemini-3.8-flash",
+          "failure": "rate_limit",
+          "fallback_reason": "",
+          "tokens_in": 0,
+          "tokens_out": 0
+        },
+        {
+          "provider": "gemini",
+          "model": "gemini-3.5-flash-lite",
+          "failure": "missing_constraint",
+          "fallback_reason": "rate_limit",
+          "tokens_in": 487,
+          "tokens_out": 23
+        },
+        {
+          "provider": "gemini",
+          "model": "gemini-3.5-flash-lite",
+          "failure": "",
+          "fallback_reason": "missing_constraint",
+          "tokens_in": 487,
+          "tokens_out": 49
+        }
+      ],
+      "local_fallback": false,
+      "list_usd": 0.0004722,
+      "rate_limited": true,
+      "turns": [
+        {
+          "input": {
+            "text": "a dessert under 150"
+          },
+          "ms": 17750,
+          "events": [
+            "tool_start",
+            "tool_end",
+            "provider",
+            "provider",
+            "tool_start",
+            "tool_end",
+            "tool_start",
+            "tool_end",
+            "constraints_updated",
+            "tool_start",
+            "tool_end",
+            "options",
+            "done"
+          ],
+          "tools": [
+            "view_cart",
+            "search_restaurants",
+            "view_cart",
+            "search_restaurants"
+          ],
+          "preview_totals": []
+        },
+        {
+          "input": {
+            "text": "option 1"
+          },
+          "ms": 1016,
+          "events": [
+            "tool_start",
+            "tool_end",
+            "tool_start",
+            "tool_end",
+            "cart_updated",
+            "tool_start",
+            "tool_end",
+            "preview",
+            "done"
+          ],
+          "tools": [
+            "view_cart",
+            "add_to_cart",
+            "preview_order"
+          ],
+          "preview_totals": [
+            126
+          ]
+        },
+        {
+          "input": {
+            "text": "yes"
+          },
+          "ms": 593,
+          "events": [
+            "tool_start",
+            "tool_end",
+            "order_placed",
+            "done"
+          ],
+          "tools": [
+            "place_order"
+          ],
+          "preview_totals": []
+        }
+      ],
+      "solutions": 22,
+      "violations": [],
+      "failures": [],
+      "passed": true,
+      "answer": "Delivery estimates use the city's restaurant centroid. Here are some options: Fruit Custard (Large) at ₹126, Gulab Jamun (Large) at ₹126, Peanut Chikki at ₹126.1 × Fruit Custard (Large). Total ₹126, ETA about 36 min. Place this order?Order placed for ₹126. Simulated ETA: 36 min.",
+      "items": [
+        {
+          "dish_id": "D2766",
+          "name": "Fruit Custard (Large)",
+          "unit_price": 126,
+          "quantity": 1,
+          "line_total": 126
+        }
+      ],
+      "total": 126
+    }
+  ]
+}

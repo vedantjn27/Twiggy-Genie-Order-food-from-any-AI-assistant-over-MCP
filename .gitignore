@@ -1,0 +1,35 @@
+# Local credentials: examples are safe to commit.
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.aws/
+# Python environments, builds, and tooling.
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+# Logs, local reports, editor state, and frontend build output.
+*.log
+.cache/
+.tmp/
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+node_modules/
+.next/
+.vercel/
+# Keep published evaluation evidence under backend/docs/eval tracked.
+backend/artifacts/
