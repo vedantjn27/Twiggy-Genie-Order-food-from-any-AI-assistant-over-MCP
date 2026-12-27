@@ -1,0 +1,322 @@
+.orders-page {
+  overflow-wrap: anywhere;
+}
+.order-switch {
+  display: flex;
+  gap: 8px;
+  margin: 28px 0;
+  flex-wrap: wrap;
+}
+.order-switch [aria-pressed="true"] {
+  background: #ffdfc9;
+  color: #762d10;
+}
+.history-list,
+.usuals,
+.tracking-receipt,
+.tracking-side,
+.tracking-info {
+  display: grid;
+  gap: 20px;
+  min-width: 0;
+}
+.history-list {
+  margin-bottom: 24px;
+}
+.history-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: clamp(18px, 3vw, 32px);
+}
+.history-card:hover {
+  border-color: #d59267;
+}
+.history-card h2,
+.usual-card h3 {
+  font: 700 21px/1.3 var(--font-display);
+  margin: 8px 0;
+}
+.history-summary {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+.history-action,
+.order-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 700;
+}
+.history-action {
+  color: #873612;
+}
+.order-status {
+  background: #ffdfc9;
+  color: #762d10;
+  padding: 8px 14px;
+  border-radius: 22px;
+}
+.order-status.DELIVERED {
+  background: #eef6c6;
+  color: #384b08;
+}
+.order-status.CANCELLED {
+  background: #fce1d9;
+  color: #942b23;
+}
+.usuals h2,
+.tracking-receipt h2 {
+  font: 750 28px var(--font-display);
+}
+.usual-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: 20px;
+}
+.usual-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 24px;
+}
+.usual-card button {
+  margin-top: auto;
+  align-self: start;
+}
+.usual-note {
+  font-size: 14px;
+  color: #713b0a;
+  background: #fff3dc;
+  padding: 12px;
+  border-radius: 12px;
+}
+.tracking-title {
+  margin-block: 22px;
+}
+.tracking-title h1 {
+  font-size: clamp(34px, 4vw, 54px);
+  margin-bottom: 12px;
+}
+.delivery-steps {
+  display: flex;
+  justify-content: space-around;
+  align-items: stretch;
+  padding: 26px 12px;
+  margin: 28px 0;
+  background: white;
+  border: 1px solid var(--color-border);
+  border-radius: 24px;
+}
+.delivery-steps li {
+  flex: 1;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  text-align: center;
+  font-size: 14px;
+  color: #655749;
+}
+.delivery-steps li + li::before {
+  content: "";
+  position: absolute;
+  right: 50%;
+  width: 100%;
+  background: #e4ddd4;
+  height: 4px;
+  top: 22px;
+}
+.delivery-steps li.reached::before {
+  background: #91b923;
+}
+.step-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: #f5eee6;
+  display: grid;
+  place-items: center;
+  z-index: 1;
+}
+.reached .step-icon {
+  color: #384b08;
+  background: var(--color-lime);
+}
+.delivery-steps [aria-current] {
+  color: #873612;
+}
+.delivery-steps [aria-current] .step-icon {
+  background: var(--color-primary);
+  color: var(--color-foreground);
+}
+.delivery-steps .CANCELLED .step-icon {
+  background: var(--color-chilli);
+}
+.delivery-steps time {
+  font-size: 12px;
+}
+.tracking-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: 24px;
+  align-items: start;
+}
+.tracking-receipt,
+.tracking-info {
+  padding: clamp(20px, 3vw, 36px);
+}
+.tracking-side {
+  position: sticky;
+  top: 18px;
+}
+.delivery-time {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 18px;
+  border-radius: 16px;
+  background: #eef6c6;
+  font-size: 14px;
+}
+.delivery-time strong {
+  font: 750 22px var(--font-display);
+}
+.route-picture {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 26px;
+  aspect-ratio: 1.8;
+  border: 6px solid white;
+  box-shadow: 0 8px 28px #5a2d1015;
+  background:
+    radial-gradient(ellipse at 0 12%, #cde78b 0 18%, transparent 19%),
+    radial-gradient(ellipse at 95% 92%, #cde78b 0 14%, transparent 15%),
+    repeating-linear-gradient(24deg, transparent 0 50px, #fffaf1 50px 60px),
+    repeating-linear-gradient(112deg, #f4e3cd 0 60px, #fffaf1 60px 72px);
+}
+.route-picture span {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background: white;
+  border-radius: 50%;
+  width: 50px;
+  height: 50px;
+  color: #873612;
+  box-shadow: 0 4px 16px #5a2d1020;
+}
+.route-picture .route-label {
+  top: 12px;
+  right: 12px;
+  width: auto;
+  height: auto;
+  padding: 8px 12px;
+  border-radius: 24px;
+  font-weight: 700;
+  font-size: 12px;
+}
+.route-start {
+  top: 30%;
+  left: 10%;
+  transform: translate(-50%, -50%);
+}
+.route-end {
+  top: 70%;
+  left: 88%;
+  transform: translate(-50%, -50%);
+}
+.route-picture .route-bike {
+  background: var(--color-primary);
+  color: var(--color-foreground);
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+}
+.route-line {
+  position: absolute;
+  inset: 30% 12% 30% 10%;
+  background: #ed5f24;
+  clip-path: polygon(
+    0 0,
+    28% 0,
+    35% 47%,
+    65% 47%,
+    73% 94%,
+    100% 94%,
+    100% 100%,
+    72% 100%,
+    64% 53%,
+    34% 53%,
+    27% 6%,
+    0 6%
+  );
+}
+@media (max-width: 900px) {
+  .tracking-grid {
+    grid-template-columns: 1fr;
+  }
+  .tracking-side {
+    position: static;
+    grid-row: 1;
+  }
+  .route-picture {
+    max-height: 320px;
+    width: 100%;
+  }
+  .history-card {
+    align-items: start;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .history-summary {
+    justify-content: start;
+    gap: 12px;
+  }
+}
+@media (max-width: 800px) {
+  nav a {
+    font-size: 11px;
+    padding-inline: 4px;
+  }
+  .delivery-steps {
+    flex-direction: column;
+    padding: 16px 24px;
+    gap: 12px;
+  }
+  .delivery-steps li {
+    flex-direction: row;
+    text-align: left;
+    gap: 14px;
+  }
+  .delivery-steps li + li::before {
+    width: 3px;
+    height: 36px;
+    top: -26px;
+    left: 19px;
+  }
+  .step-icon {
+    height: 40px;
+    width: 40px;
+    flex-shrink: 0;
+  }
+  .delivery-steps time {
+    margin-left: auto;
+  }
+  .route-picture span {
+    width: 40px;
+    height: 40px;
+  }
+  .route-picture .route-label {
+    font-size: 11px;
+  }
+}

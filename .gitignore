@@ -29,6 +29,10 @@ coverage.xml
 .DS_Store
 Thumbs.db
 node_modules/
+frontend/playwright-report/
+frontend/test-results/
+frontend/coverage/
+*.tsbuildinfo
 .next/
 .vercel/
 # Keep published evaluation evidence under backend/docs/eval tracked.

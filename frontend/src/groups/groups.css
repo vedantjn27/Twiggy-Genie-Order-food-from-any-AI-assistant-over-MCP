@@ -1,0 +1,157 @@
+.groups-page {
+  overflow-wrap: anywhere;
+}
+.groups-page h1 {
+  margin-bottom: 16px;
+}
+.groups-page h2 {
+  font: 750 27px var(--font-display);
+}
+.groups-page h3 {
+  font-weight: 750;
+  font-size: 17px;
+}
+.group-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 24px;
+  margin-top: 24px;
+}
+.group-box,
+.group-list,
+.group-member,
+.group-fields {
+  display: grid;
+  gap: 18px;
+  min-width: 0;
+}
+.group-box {
+  padding: clamp(20px, 3vw, 34px);
+}
+.group-box:only-child {
+  max-width: 760px;
+  margin: 24px auto;
+}
+.group-list {
+  margin-top: 24px;
+}
+.group-entry,
+.group-invite,
+.group-controls,
+.group-items li {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  justify-content: space-between;
+}
+.group-entry,
+.group-invite {
+  padding: 20px 24px;
+}
+.group-entry:hover {
+  border-color: #d59267;
+}
+.group-invite,
+.group-controls {
+  margin-top: 24px;
+  flex-wrap: wrap;
+}
+.group-controls {
+  justify-content: flex-start;
+}
+.invitation {
+  user-select: all;
+  font-size: 15px;
+  letter-spacing: 0.02em;
+  padding: 12px;
+  background: var(--color-cream);
+  border-radius: 12px;
+}
+.group-fields > label {
+  display: grid;
+  gap: 8px;
+  font-weight: 700;
+  font-size: 14px;
+}
+.group-fields > label input,
+.group-fields select,
+.group-search {
+  min-width: 0;
+  width: 100%;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  padding: 12px;
+  background: var(--color-cream);
+  font-size: 16px;
+  font-weight: 500;
+}
+.group-box .order-switch,
+.group-box .food-warning {
+  margin: 0;
+}
+.group-items {
+  display: grid;
+  gap: 14px;
+  max-height: 58dvh;
+  overflow: auto;
+  padding: 4px;
+}
+.group-items li {
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--color-border);
+}
+.group-items li:last-child {
+  border: 0;
+}
+.group-items li > div:first-child {
+  min-width: 0;
+}
+.group-items .actions {
+  gap: 4px;
+  flex-wrap: nowrap;
+}
+.group-items .actions button {
+  padding: 10px;
+}
+.group-member {
+  border-top: 1px solid var(--color-border);
+  padding-top: 16px;
+}
+.group-box .cart-totals dt {
+  min-width: 0;
+}
+@media (max-width: 850px) {
+  .group-grid {
+    grid-template-columns: 1fr;
+  }
+  .group-items {
+    max-height: 44dvh;
+  }
+  .group-invite {
+    padding: 18px;
+  }
+  nav a {
+    font-size: 11px;
+    padding-inline: 4px;
+  }
+}
+@media (max-width: 480px) {
+  .group-controls {
+    gap: 10px;
+  }
+  .group-controls button,
+  .group-box .order-switch button {
+    padding-inline: 12px;
+  }
+  .group-items li {
+    gap: 8px;
+  }
+  .group-items .actions button {
+    padding: 8px;
+  }
+  nav a {
+    font-size: 10px;
+    padding-inline: 2px;
+  }
+}
