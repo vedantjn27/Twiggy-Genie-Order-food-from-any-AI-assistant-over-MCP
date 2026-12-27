@@ -159,8 +159,11 @@ class Turn:
                 restaurant_id=row.id,
                 restaurant=row.name,
             )
+            for index in range(
+                max((len(row.matching_dishes) for row in result.restaurants), default=0)
+            )
             for row in result.restaurants
-            for dish in row.matching_dishes
+            for dish in row.matching_dishes[index : index + 1]
         ]
 
     async def preview(self, *, acknowledge: bool = False) -> str:
@@ -503,8 +506,13 @@ class Turn:
             return "Your cart is empty."
         return await self.preview()
 
-    async def browse(self, proposal: Intent) -> str:
+    async def browse(self, proposal: Intent, text: str = "") -> str:
         target = proposal.dish
+        if re.search(
+            r"(?i)\b(?:different|multiple|various|other) restaurants?\b",
+            text,
+        ):
+            proposal.restaurant = None
         if target and self.state.focus:
             focused = [choice for choice in self.state.focus if _matches(target, choice)]
             if len(focused) > 1 and proposal.intent == "order":
@@ -680,8 +688,12 @@ class Turn:
                     expected_version=self.cart.version,
                 )
             )
-        if text.casefold().strip(" .!") == "something nice":
-            return await self.clarify(QUESTIONS["food"])
+        if re.fullmatch(
+            r"(?i)(?:(?:get|order|find|suggest)(?: me| us)? )?something"
+            r"(?: nice| to eat)?(?: for (?:us|me|two|[0-9]+))?[.!?]*",
+            text.strip(),
+        ):
+            return await self.clarify("What cuisine are you in the mood for?")
         if (
             not self.cart.items
             and not self.state.focus
@@ -768,4 +780,4 @@ class Turn:
                     "That request conflicts with your allergies. Would you like an alternative?",
                     self.choices(result)[:3],
                 )
-        return await self.browse(proposal)
+        return await self.browse(proposal, text)
