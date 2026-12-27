@@ -86,8 +86,8 @@ Location permission needs localhost or HTTPS. Simulated delivery estimates may u
 
 ## 5. Draft request preferences
 
-1. Click **Preferences**. Choose Bengaluru, Vegetarian, budget `500`, and peanut. Click **Apply to request**. Expect Genie and the request preferences available there.
-2. Type `Dinner for two` in the composer. Expect the request to retain your selected context; review the profile separately to confirm it was not silently rewritten.
+1. Click **Preferences**. Choose Bengaluru, Vegetarian, budget `500`, and peanut. Click **Apply to request**. Expect Genie with a green **For this request** summary above the message box, showing Bengaluru, Vegetarian, the budget and peanut exclusion. Use **Edit request preferences** to change them.
+2. Type `Dinner for two` in the **Ask Genie about food?** message box at the bottom of the Genie conversation, beside the microphone and send arrow. Expect the green request summary to retain your selected context; review the profile separately to confirm it was not silently rewritten.
 3. Open Preferences again and click **Clear**, then **Apply to request**. Expect draft preferences cleared. Saved profile restrictions still apply.
 4. Try budget `0`, `-1`, `abc` and `20.50`. Expect validation; a positive whole rupee amount or blank is accepted.
 
@@ -178,6 +178,8 @@ Run these in separate new chats after restoring a known profile. Expected behavi
 | Insufficient information | `Get something for us` | A clarification or grounded suggestions; no fabricated confirmed order |
 
 ## 14. Voice and spoken replies
+
+After updating the voice decoder, restart the backend before retesting. Valid WebM/Opus and MP4 recordings now have regression coverage. Actual microphone capture and live provider transcription still require the steps below.
 
 1. Open Genie. Click the microphone (**Talk to Genie**), read the recording notice, then **Start recording**. Allow microphone permission.
 2. Say `Vegetarian dinner for two, not too spicy, under five hundred rupees`. Click **Stop and transcribe**. Expect editable words; they must not be automatically sent.
