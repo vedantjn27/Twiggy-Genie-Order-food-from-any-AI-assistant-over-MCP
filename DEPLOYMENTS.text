@@ -1,0 +1,16 @@
+Twiggy Genie — Deployment Links
+
+Frontend (Vercel)
+https://twiggy-genie-three-delta.vercel.app
+
+Backend API (Render)
+https://twiggy-genie-order-food-from-any-ai-6uoq.onrender.com
+
+MCP endpoint
+https://twiggy-genie-order-food-from-any-ai-6uoq.onrender.com/mcp
+
+Backend liveness
+https://twiggy-genie-order-food-from-any-ai-6uoq.onrender.com/healthz
+
+Backend database readiness
+https://twiggy-genie-order-food-from-any-ai-6uoq.onrender.com/readyz
