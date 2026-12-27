@@ -5,6 +5,7 @@ import wave
 from types import SimpleNamespace
 from unittest.mock import AsyncMock
 
+import av
 import pytest
 from fastapi.testclient import TestClient
 from pydantic import ValidationError
@@ -40,6 +41,27 @@ def test_audio_boundaries() -> None:
         with pytest.raises(ApiError) as caught:
             decode(data, kind)
         assert caught.value.code == code
+
+
+@pytest.mark.parametrize(
+    ("container", "codec", "mime"),
+    [("webm", "libopus", "audio/webm;codecs=opus"), ("mp4", "aac", "audio/mp4")],
+)
+def test_browser_recording_containers(container: str, codec: str, mime: str) -> None:
+    buffer = io.BytesIO()
+    with av.open(buffer, "w", format=container) as output:
+        stream = output.add_stream(codec, rate=48000)
+        frame = av.AudioFrame(format="s16", layout="mono", samples=48000)
+        frame.sample_rate = 48000
+        for plane in frame.planes:
+            plane.update(bytes(plane.buffer_size))
+        for packet in stream.encode(frame):
+            output.mux(packet)
+        for packet in stream.encode(None):
+            output.mux(packet)
+    with wave.open(io.BytesIO(decode(buffer.getvalue(), mime)), "rb") as result:
+        assert result.getframerate() == 16000
+        assert 15000 < result.getnframes() < 18000
 
 
 def test_voice_mode_rejects_amount_field() -> None:

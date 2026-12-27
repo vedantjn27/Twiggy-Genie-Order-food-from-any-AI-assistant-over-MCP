@@ -52,7 +52,13 @@ def decode(payload: bytes, content_type: str) -> bytes:
         # Limit demuxing to the declared container, never a playlist or external input.
         demuxer = "matroska" if kind == "webm" else kind
         with av.open(io.BytesIO(payload), mode="r", format=demuxer) as media:
-            if kind not in media.format.name.split(",") or len(media.streams.audio) != 1:
+            allowed_names = {"webm", "matroska"} if kind == "webm" else {kind}
+            if kind == "mp4":
+                allowed_names.add("mov")
+            if (
+                not allowed_names.intersection(media.format.name.split(","))
+                or len(media.streams.audio) != 1
+            ):
                 raise invalid
             if kind == "webm" and b"webm" not in payload[:64]:
                 raise invalid
