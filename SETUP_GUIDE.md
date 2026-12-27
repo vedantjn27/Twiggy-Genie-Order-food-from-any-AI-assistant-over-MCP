@@ -184,6 +184,10 @@ VITE_API_BASE_URL=http://localhost:8000
 
 This address is public and compiled into the frontend build. Every `VITE_` setting is potentially visible in browser code. Never add MongoDB, Gemini, Groq, JWT or personal assistant secrets here. Restart Vite after editing this file.
 
+The frontend now includes public mode-specific settings: `.env.development` selects `http://localhost:8000` for `npm run dev`, while `.env.production` selects `https://twiggy-genie-order-food-from-any-ai-6uoq.onrender.com` for `npm run build`. They override the generic `.env`; a hosting/shell environment variable overrides the mode files. Remove a stale localhost `VITE_API_BASE_URL` from the frontend hosting environment before deploying. Production preview also uses the production backend. See [Vite's mode rules](https://vite.dev/guide/env-and-mode).
+
+For this Render backend, set production `PUBLIC_BASE_URL` to `https://twiggy-genie-order-food-from-any-ai-6uoq.onrender.com` and include `twiggy-genie-order-food-from-any-ai-6uoq.onrender.com` in `TRUSTED_HOSTS` alongside `127.0.0.1` for loopback calls. An `Invalid host header` response means this backend host configuration must be corrected; changing the frontend URL alone cannot resolve it. Add your actual hosted frontend origin to `CORS_ORIGINS` once it exists.
+
 ## 8. Start the frontend and use the application
 
 From `frontend`:

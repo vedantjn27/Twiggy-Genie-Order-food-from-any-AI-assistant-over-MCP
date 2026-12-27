@@ -2,6 +2,9 @@
 .env
 .env.*
 !.env.example
+# Public frontend API origins only; credentials and local overrides remain ignored.
+!frontend/.env.development
+!frontend/.env.production
 *.pem
 *.key
 .aws/

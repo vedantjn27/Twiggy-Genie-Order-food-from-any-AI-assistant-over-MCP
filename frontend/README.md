@@ -1,5 +1,13 @@
 # Twiggy Genie frontend
 
+## Backend selection
+
+`npm run dev` loads `.env.development` and uses `http://localhost:8000`. `npm run build` loads `.env.production` and uses `https://twiggy-genie-order-food-from-any-ai-6uoq.onrender.com`. Production preview also uses the built production URL. Both mode files contain public origins only and are committed; `.env`, credentials and `.env.*.local` stay ignored.
+
+The generic `.env` is a fallback, so an existing local address there does not override the production mode file. A `VITE_API_BASE_URL` set in the hosting platform or shell takes precedence: remove an old localhost setting from your frontend host, or set it to the Render origin. Rebuild after changing production configuration; restart Vite after development changes. This follows [Vite's environment precedence](https://vite.dev/guide/env-and-mode).
+
+Add the actual deployed frontend HTTPS origin to Render's `CORS_ORIGINS` before testing sign-in. Keep the backend public URL and trusted hosts aligned with its Render hostname. No deployed frontend URL has been supplied yet, so it cannot be added automatically.
+
 ## Dashboard visual refinement
 
 The desktop dashboard now uses a warm navigation rail with an original chef-genie mascot; mobile retains its bottom navigation. Genie suggestion cards, cart items and saved receipts use restaurant illustrations. Receipt tracking includes a direct chat link. The landing shares the mascot, enlarges the three pasta boxes and fits complete food-showcase frames instead of cropping the bowl.
