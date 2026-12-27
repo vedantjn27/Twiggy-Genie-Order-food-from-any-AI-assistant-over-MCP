@@ -1,0 +1,378 @@
+TWIGGY GENIE - SOURCE FOLDER STRUCTURE
+
+This lists existing versioned/source assets, including the new setup and architecture files.
+Excluded: .git internals, backend/.venv, node_modules, dist, caches, .tmp and private .env files.
+Local backend/.env and frontend/.env must be created during setup; their .env.example files are listed.
+Root requirements.txt is an exact copy of backend/requirements.txt; backend remains canonical.
+Dataset originals are preserved in twiggy_genie_v1/. Runtime media lives in frontend/public/assets/.
+The full-project architecture PNG is in media/architecture/, not in the root.
+
+Twiggy-Genie/
+|-- .github/
+|   `-- workflows/
+|       |-- backend-ci.yml
+|       `-- frontend-ci.yml
+|-- backend/
+|   |-- app/
+|   |   |-- agent/
+|   |   |   |-- __init__.py
+|   |   |   |-- consent.py
+|   |   |   |-- intent.py
+|   |   |   |-- loop.py
+|   |   |   |-- mcp_client.py
+|   |   |   `-- state.py
+|   |   |-- api/
+|   |   |   |-- __init__.py
+|   |   |   |-- auth.py
+|   |   |   |-- chat.py
+|   |   |   |-- commerce.py
+|   |   |   |-- groups.py
+|   |   |   |-- health.py
+|   |   |   |-- oauth.py
+|   |   |   |-- tracking.py
+|   |   |   `-- voice.py
+|   |   |-- core/
+|   |   |   |-- __init__.py
+|   |   |   |-- clock.py
+|   |   |   |-- config.py
+|   |   |   |-- errors.py
+|   |   |   |-- logging.py
+|   |   |   |-- middleware.py
+|   |   |   `-- security.py
+|   |   |-- db/
+|   |   |   |-- __init__.py
+|   |   |   |-- accounts.py
+|   |   |   |-- catalog.py
+|   |   |   |-- chat.py
+|   |   |   |-- client.py
+|   |   |   |-- commerce.py
+|   |   |   `-- indexes.py
+|   |   |-- domain/
+|   |   |   |-- __init__.py
+|   |   |   |-- catalog.py
+|   |   |   |-- constraints.py
+|   |   |   |-- eta.py
+|   |   |   |-- lifecycle.py
+|   |   |   |-- policy.py
+|   |   |   |-- receipt.py
+|   |   |   |-- rules.py
+|   |   |   |-- sanitize.py
+|   |   |   `-- search.py
+|   |   |-- llm/
+|   |   |   |-- __init__.py
+|   |   |   `-- router.py
+|   |   |-- mcp/
+|   |   |   |-- __init__.py
+|   |   |   |-- schemas.py
+|   |   |   |-- server.py
+|   |   |   `-- tools.py
+|   |   |-- services/
+|   |   |   |-- __init__.py
+|   |   |   |-- accounts.py
+|   |   |   |-- auth.py
+|   |   |   |-- browse.py
+|   |   |   |-- commerce.py
+|   |   |   |-- commerce_models.py
+|   |   |   |-- group_models.py
+|   |   |   |-- groups.py
+|   |   |   |-- oauth.py
+|   |   |   |-- preferences.py
+|   |   |   `-- voice.py
+|   |   |-- __init__.py
+|   |   `-- main.py
+|   |-- config/
+|   |   |-- allergens.yaml
+|   |   |-- catalog.yaml
+|   |   |-- consent.yaml
+|   |   |-- language.yaml
+|   |   |-- pricing.yaml
+|   |   `-- README.md
+|   |-- data/
+|   |   |-- dishes.json
+|   |   |-- intents.json
+|   |   |-- README.md
+|   |   `-- restaurants.json
+|   |-- docs/
+|   |   |-- eval/
+|   |   |   |-- audit/
+|   |   |   |   |-- REPORT.md
+|   |   |   |   `-- results.json
+|   |   |   |-- audit_verified/
+|   |   |   |   |-- REPORT.md
+|   |   |   |   `-- results.json
+|   |   |   |-- baseline/
+|   |   |   |   |-- REPORT.md
+|   |   |   |   `-- results.json
+|   |   |   |-- final_local/
+|   |   |   |   |-- REPORT.md
+|   |   |   |   `-- results.json
+|   |   |   |-- phase9/
+|   |   |   |   |-- REPORT.md
+|   |   |   |   `-- results.json
+|   |   |   |-- phase9_final/
+|   |   |   |   |-- REPORT.md
+|   |   |   |   `-- results.json
+|   |   |   |-- spice_retest/
+|   |   |   |   |-- REPORT.md
+|   |   |   |   `-- results.json
+|   |   |   |-- verified/
+|   |   |   |   |-- REPORT.md
+|   |   |   |   `-- results.json
+|   |   |   |-- FAILURES.md
+|   |   |   |-- mcp-local.md
+|   |   |   `-- README.md
+|   |   |-- PHASES.md
+|   |   |-- SETUP.md
+|   |   `-- WALKTHROUGH.md
+|   |-- scripts/
+|   |   |-- __init__.py
+|   |   |-- check_health.py
+|   |   |-- check_mcp.py
+|   |   |-- eval.py
+|   |   |-- eval_check.py
+|   |   |-- eval_report.py
+|   |   |-- generate_secret.py
+|   |   `-- seed.py
+|   |-- tests/
+|   |   |-- adversarial/
+|   |   |   `-- README.md
+|   |   |-- integration/
+|   |   |   |-- test_approvals_oauth.py
+|   |   |   |-- test_auth_mongodb.py
+|   |   |   |-- test_chat_http.py
+|   |   |   |-- test_commerce_mongodb.py
+|   |   |   |-- test_mcp_http.py
+|   |   |   |-- test_mongodb_health.py
+|   |   |   `-- test_phase8_http.py
+|   |   |-- unit/
+|   |   |   |-- test_agent_discovery.py
+|   |   |   |-- test_auth_security.py
+|   |   |   |-- test_config.py
+|   |   |   |-- test_consent.py
+|   |   |   |-- test_database.py
+|   |   |   |-- test_domain.py
+|   |   |   |-- test_eval_check.py
+|   |   |   |-- test_http.py
+|   |   |   |-- test_seed.py
+|   |   |   `-- test_voice.py
+|   |   `-- conftest.py
+|   |-- .env.example
+|   |-- ARCHITECTURE.md
+|   |-- pyproject.toml
+|   |-- README.md
+|   |-- render.yaml
+|   |-- requirements-dev.in
+|   |-- requirements-dev.txt
+|   |-- requirements.in
+|   `-- requirements.txt
+|-- frontend/
+|   |-- assets/
+|   |   |-- burger-assembly-orange.png
+|   |   |-- indian-thali-spread.png
+|   |   |-- mobile-food-assistant-reference.png
+|   |   |-- paneer-rice-bowl.png
+|   |   `-- tiffinstash-packaging-reference.png
+|   |-- public/
+|   |   `-- assets/
+|   |       |-- brand/
+|   |       |   `-- genie-chef.png
+|   |       |-- fonts/
+|   |       |   |-- bricolage-grotesque-LICENSE.txt
+|   |       |   |-- bricolage-grotesque.woff2
+|   |       |   |-- fraunces-LICENSE.txt
+|   |       |   |-- fraunces.woff2
+|   |       |   |-- jetbrains-mono-LICENSE.txt
+|   |       |   |-- jetbrains-mono.woff2
+|   |       |   |-- plus-jakarta-sans-LICENSE.txt
+|   |       |   `-- plus-jakarta-sans.woff2
+|   |       |-- food/
+|   |       |   |-- restaurants/
+|   |       |   |   |-- aloo-paratha.png
+|   |       |   |   |-- bhel-puri.png
+|   |       |   |   |-- chilli-paneer.png
+|   |       |   |   |-- chole-bhature.png
+|   |       |   |   |-- dabeli.png
+|   |       |   |   |-- dal-makhani.png
+|   |       |   |   |-- dessert-platter.png
+|   |       |   |   |-- fruit-custard.png
+|   |       |   |   |-- gulab-jamun.png
+|   |       |   |   |-- hakka-noodles.png
+|   |       |   |   |-- idli-sambar.png
+|   |       |   |   |-- pav-bhaji.png
+|   |       |   |   |-- peanut-chikki.png
+|   |       |   |   |-- rasmalai.png
+|   |       |   |   `-- veg-manchurian.png
+|   |       |   |-- apple-pie.webp
+|   |       |   |-- biryani.webp
+|   |       |   |-- burger-assembly-orange.webp
+|   |       |   |-- fish-curry.webp
+|   |       |   |-- indian-thali-spread.webp
+|   |       |   |-- masala-dosa.webp
+|   |       |   `-- paneer-rice-bowl.webp
+|   |       |-- posters/
+|   |       |   |-- burger-ingredients.webp
+|   |       |   |-- burger-plinth.webp
+|   |       |   |-- chicken-flame.webp
+|   |       |   |-- chicken-pan.webp
+|   |       |   |-- dumpling-basket.webp
+|   |       |   |-- empty-basket.webp
+|   |       |   |-- empty-bowl.webp
+|   |       |   |-- fusilli-box.webp
+|   |       |   |-- fusilli-detail.webp
+|   |       |   |-- orchard-apples.webp
+|   |       |   |-- pasta-bowl.webp
+|   |       |   |-- pasta-ingredients.webp
+|   |       |   |-- pasta-sauce.webp
+|   |       |   |-- rice-bowl.webp
+|   |       |   |-- rigatoni-box.webp
+|   |       |   |-- rigatoni-detail.webp
+|   |       |   |-- spaghetti-box.webp
+|   |       |   `-- spaghetti-detail.webp
+|   |       `-- videos/
+|   |           |-- burger-assembly.mp4
+|   |           |-- burger-layers.mp4
+|   |           |-- burger-sauce.mp4
+|   |           |-- fusilli-box.mp4
+|   |           |-- orchard-pie.mp4
+|   |           |-- pasta-pour.mp4
+|   |           |-- rigatoni-box.mp4
+|   |           |-- seoul-chicken.mp4
+|   |           |-- seoul-dumplings.mp4
+|   |           |-- seoul-rice.mp4
+|   |           `-- spaghetti-box.mp4
+|   |-- src/
+|   |   |-- account/
+|   |   |   |-- access.tsx
+|   |   |   |-- destination.ts
+|   |   |   |-- gate.tsx
+|   |   |   `-- profile.tsx
+|   |   |-- api/
+|   |   |   |-- catalog.ts
+|   |   |   |-- commerce.ts
+|   |   |   |-- discovery.ts
+|   |   |   |-- origin.ts
+|   |   |   |-- schema.d.ts
+|   |   |   `-- session.ts
+|   |   |-- assistants/
+|   |   |   |-- approvals.tsx
+|   |   |   |-- assistants.css
+|   |   |   |-- connections.tsx
+|   |   |   |-- consent.tsx
+|   |   |   |-- data.ts
+|   |   |   `-- notice.tsx
+|   |   |-- cart/
+|   |   |   |-- cart.css
+|   |   |   |-- cart.tsx
+|   |   |   |-- checkout.tsx
+|   |   |   |-- dialog.tsx
+|   |   |   |-- limits.tsx
+|   |   |   |-- link.tsx
+|   |   |   |-- receipt.tsx
+|   |   |   `-- state.ts
+|   |   |-- chat/
+|   |   |   |-- genie.css
+|   |   |   |-- genie.tsx
+|   |   |   |-- request-context.tsx
+|   |   |   |-- speech.ts
+|   |   |   |-- state.ts
+|   |   |   |-- stream.ts
+|   |   |   |-- voice-dialog.tsx
+|   |   |   `-- voice.ts
+|   |   |-- components/
+|   |   |   |-- ui/
+|   |   |   |   `-- button.tsx
+|   |   |   |-- genie-mascot.tsx
+|   |   |   |-- page-access.tsx
+|   |   |   `-- page-boundary.tsx
+|   |   |-- discovery/
+|   |   |   |-- menu.tsx
+|   |   |   |-- restaurant-photos.ts
+|   |   |   `-- shared.tsx
+|   |   |-- groups/
+|   |   |   |-- choices.tsx
+|   |   |   |-- data.ts
+|   |   |   |-- groups.css
+|   |   |   |-- groups.tsx
+|   |   |   |-- review.tsx
+|   |   |   `-- room.tsx
+|   |   |-- landing/
+|   |   |   |-- decode-queue.ts
+|   |   |   |-- demux.ts
+|   |   |   |-- film.tsx
+|   |   |   |-- frames.worker.ts
+|   |   |   |-- landing.css
+|   |   |   |-- landing.tsx
+|   |   |   `-- progress.ts
+|   |   |-- lib/
+|   |   |   `-- utils.ts
+|   |   |-- orders/
+|   |   |   |-- data.ts
+|   |   |   |-- history.tsx
+|   |   |   |-- orders.css
+|   |   |   `-- tracking.tsx
+|   |   |-- app.tsx
+|   |   |-- dashboard.css
+|   |   |-- explore.tsx
+|   |   |-- main.tsx
+|   |   |-- meal.ts
+|   |   |-- motion-features.ts
+|   |   |-- preferences.tsx
+|   |   |-- refinements.css
+|   |   `-- styles.css
+|   |-- tests/
+|   |   |-- assistants.test.tsx
+|   |   |-- cart.test.tsx
+|   |   |-- chat.test.tsx
+|   |   |-- decode-queue.test.tsx
+|   |   |-- discovery.test.tsx
+|   |   |-- groups.test.tsx
+|   |   |-- landing-film.test.tsx
+|   |   |-- landing-media.test.tsx
+|   |   |-- landing.test.tsx
+|   |   |-- meal.test.tsx
+|   |   |-- page-access.test.tsx
+|   |   |-- request-context.test.tsx
+|   |   |-- restaurant-photos.test.tsx
+|   |   |-- session.test.tsx
+|   |   |-- shell.spec.ts
+|   |   `-- voice.test.tsx
+|   |-- .env.example
+|   |-- .prettierignore
+|   |-- API_MATRIX.md
+|   |-- ASSET_MANIFEST.md
+|   |-- components.json
+|   |-- eslint.config.js
+|   |-- IMPLEMENTATION_AUDIT.md
+|   |-- index.html
+|   |-- MANUAL_TESTING.md
+|   |-- package-lock.json
+|   |-- package.json
+|   |-- playwright.config.ts
+|   |-- README.md
+|   |-- tsconfig.json
+|   |-- vercel.json
+|   |-- vite.config.ts
+|   `-- vitest.config.ts
+|-- media/
+|   |-- architecture/
+|   |   `-- twiggy-genie-architecture.png
+|   |-- readme/
+|   |   |-- burger-assembly.gif
+|   |   |-- twiggy-genie-hero.png
+|   |   `-- twiggy-genie-workflow.png
+|   `-- README.md
+|-- twiggy_genie_v1/
+|   |-- dishes.csv
+|   |-- dishes.json
+|   |-- intents.json
+|   |-- README.md
+|   |-- restaurants.csv
+|   `-- restaurants.json
+|-- .gitattributes
+|-- .gitignore
+|-- ARCHITECTURE.md
+|-- folderstructure.txt
+|-- PROJECT_MANUAL_TESTING_GUIDE.md
+|-- README.md
+|-- requirements.txt
+`-- SETUP_GUIDE.md
