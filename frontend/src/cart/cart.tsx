@@ -13,7 +13,7 @@ import {
 import { message, useAccount } from "../api/session";
 import { blockedReason } from "../api/discovery";
 import { Button } from "../components/ui/button";
-import { money } from "../discovery/shared";
+import { money, CuisineImage } from "../discovery/shared";
 import { useCheckout, useCartOperations } from "./state";
 import { ConfirmDialog } from "./dialog";
 import { Totals, Warnings } from "./receipt";
@@ -155,6 +155,10 @@ export function CartItems({
         {cart.items.map((item) => (
           <li key={item.dish_id}>
             <div className="cart-item-name">
+              <CuisineImage
+                restaurantId={cart.restaurant_id ?? undefined}
+                cuisine=""
+              />
               <strong>{item.name}</strong>
               <small>{money(item.unit_price)} each</small>
             </div>

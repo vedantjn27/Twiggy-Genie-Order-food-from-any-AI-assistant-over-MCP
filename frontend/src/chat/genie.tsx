@@ -1,3 +1,6 @@
+import { RequestContext } from "./request-context";
+import { GenieMascot } from "../components/genie-mascot";
+import { CuisineImage } from "../discovery/shared";
 import { useEffect, useRef, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link } from "react-router";
@@ -5,7 +8,6 @@ import {
   ArrowUp,
   Plus,
   Square,
-  Sparkles,
   MapPin,
   ShoppingBag,
   Mic,
@@ -203,7 +205,7 @@ function ReplyCard({
     <article className={"genie-message " + turn.role}>
       {turn.role === "assistant" && (
         <span className="genie-icon">
-          <Sparkles size={18} aria-hidden="true" />
+          <GenieMascot />
         </span>
       )}
       <div className="genie-bubble">
@@ -212,6 +214,7 @@ function ReplyCard({
         </p>
         {turn.options?.map((option, index) => (
           <div key={option.id} className="genie-option">
+            <CuisineImage restaurantId={option.restaurant_id} cuisine="" />
             <div>
               <strong>{option.name}</strong>
               <small>
@@ -369,7 +372,7 @@ export default function Genie() {
         >
           {!chat.turns.length && chat.mode === "ready" && (
             <div className="genie-intro">
-              <img src="/assets/food/paneer-rice-bowl.webp" alt="" />
+              <GenieMascot />
               <h2>What are you craving?</h2>
               <p>
                 Tell me what you like, how hungry you are and what you’d like to
@@ -429,6 +432,7 @@ export default function Genie() {
           <div ref={bottom} />
         </div>
         <div className="genie-footer">
+          {draft && <RequestContext preferences={preferences} />}
           {chat.mode === "ready" && !blocked && cart.data?.items.length ? (
             <div className="genie-suggestions">
               <Button

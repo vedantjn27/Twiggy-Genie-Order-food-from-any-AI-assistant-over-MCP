@@ -9,7 +9,6 @@ import {
 } from "react-router";
 import {
   ArrowRight,
-  ChefHat,
   ReceiptText,
   UsersRound,
   Compass,
@@ -23,6 +22,7 @@ import { CartLink } from "./cart/link";
 import * as m from "motion/react-m";
 import { Button } from "./components/ui/button";
 import { useMeal } from "./meal";
+import { GenieMascot } from "./components/genie-mascot";
 
 const Chat = lazy(() => import("./chat/genie"));
 const Landing = lazy(() => import("./landing/landing"));
@@ -46,7 +46,7 @@ function Navigation() {
     <header>
       <Link className="brand" to="/" aria-label="Twiggy Genie home">
         <span>
-          <ChefHat size={26} strokeWidth={2.5} />
+          <GenieMascot />
         </span>
         Twiggy Genie
       </Link>
@@ -78,6 +78,11 @@ function Navigation() {
           {account.profile ? "Profile" : "Log in"}
         </NavLink>
       </nav>
+      <Link className="dashboard-genie" to="/genie">
+        <GenieMascot />
+        <strong>A little magic for your next meal.</strong>
+        <span>Ask Genie →</span>
+      </Link>
       <CartLink />
     </header>
   );
@@ -173,7 +178,7 @@ export function App() {
       </Suspense>
     );
   return (
-    <div className="shell">
+    <div className="shell dashboard-shell">
       <a className="skip" href="#content">
         Skip to content
       </a>

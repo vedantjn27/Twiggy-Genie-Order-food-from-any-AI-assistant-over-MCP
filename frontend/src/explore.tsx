@@ -314,7 +314,7 @@ function Restaurants() {
                         to={`/explore/${r.id}?${params}`}
                         aria-label={"View menu at " + r.name}
                       >
-                        <CuisineImage cuisine={r.cuisine} />
+                        <CuisineImage cuisine={r.cuisine} restaurantId={r.id} />
                         <div className="restaurant-body">
                           <div className="card-title">
                             <h2>{r.name}</h2>

@@ -30,6 +30,7 @@ import { CuisineImage } from "../discovery/shared";
 import { ScrollFilm } from "./film";
 import "lenis/dist/lenis.css";
 import "./landing.css";
+import { GenieMascot } from "../components/genie-mascot";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger, SplitText);
 
@@ -309,7 +310,7 @@ export default function Landing() {
       <header className="tg-header">
         <Link className="brand" to="/" aria-label="Twiggy Genie home">
           <span>
-            <ChefHat aria-hidden="true" />
+            <GenieMascot />
           </span>
           Twiggy Genie
         </Link>

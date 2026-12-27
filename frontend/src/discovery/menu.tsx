@@ -61,7 +61,10 @@ function MenuContent() {
         data && (
           <>
             <div className="menu-heading surface">
-              <CuisineImage cuisine={data.restaurant.cuisine} />
+              <CuisineImage
+                cuisine={data.restaurant.cuisine}
+                restaurantId={data.restaurant.id}
+              />
               <div>
                 <p className="eyebrow">{data.restaurant.cuisine}</p>
                 <h1>{data.restaurant.name}</h1>

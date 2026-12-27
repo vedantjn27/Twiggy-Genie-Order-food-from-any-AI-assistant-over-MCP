@@ -175,6 +175,21 @@
   gap: 12px;
   min-width: 0;
 }
+.request-context {
+  background: #eef4ce;
+  border: 1px solid #c6d595;
+  border-radius: 12px;
+  padding: 10px 12px;
+  font-size: 12px;
+  line-height: 1.5;
+}
+.request-context p {
+  overflow-wrap: anywhere;
+}
+.request-context a {
+  display: inline-block;
+  padding-block: 5px;
+}
 .genie-footer .hint {
   overflow-wrap: anywhere;
   max-height: 60px;

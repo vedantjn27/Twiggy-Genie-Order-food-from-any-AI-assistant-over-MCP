@@ -1,5 +1,13 @@
 # Twiggy Genie asset manifest
 
+## Dashboard mascot
+
+`public/assets/brand/genie-chef.png` is an original transparent ImageGen illustration of an orange chef-genie carrying a lime serving dish. It is used in the brand, dashboard sidebar, chat avatars/empty state and tracking chat link. Existing restaurant illustrations are reused in chat suggestions, cart items and order receipts; they remain illustrative rather than exact dish photographs.
+
+## Restaurant thumbnail update
+
+The 18 open Bengaluru restaurants now have individually selected illustrations. R001, R025 and R043 reuse the existing dosa, Indian spread and paneer/rice imagery. Fifteen original ImageGen food photographs in `public/assets/food/restaurants/` cover the remaining menus: rasmalai, gulab jamun, fruit custard, a dessert platter, peanut chikki, Hakka noodles, chilli paneer, vegetable Manchurian, pav bhaji, dabeli, bhel puri, chole bhature, aloo paratha, dal makhani and idli/sambar. The editorial mapping is in `src/discovery/restaurant-photos.ts` and is used by both Explore cards and menu headers. Cuisine-only galleries retain the existing category images. Restaurant availability, dishes, prices and dietary eligibility still come from the backend; illustrations do not guarantee ingredients or allergen safety.
+
 Phase 0, 27 December 2026. The four supplied HTML files are design references. The public site will use the local files listed below. The original HTML, source downloads, preview sheets and temporary Chrome profiles stay outside the public directory. The ignored review directory is `.tmp/media-check/`.
 
 ## Verification

@@ -1,5 +1,11 @@
 # Twiggy Genie frontend
 
+## Dashboard visual refinement
+
+The desktop dashboard now uses a warm navigation rail with an original chef-genie mascot; mobile retains its bottom navigation. Genie suggestion cards, cart items and saved receipts use restaurant illustrations. Receipt tracking includes a direct chat link. The landing shares the mascot, enlarges the three pasta boxes and fits complete food-showcase frames instead of cropping the bowl.
+
+Video decoding is queued with at most two active jobs. Each visible film keeps a bounded eight-bitmap cache for reverse scrolling, while compressed frames and workers are released on leaving the scene. Desktop decoding is limited to 960px and mobile to 640px. The original source videos are retained. These changes reduce concurrent work; device frame rate and perceived smoothness still require the user's deferred browser checks.
+
 Implementation phases 0–12 cover the landing page and ordering application. Start at `/` for the public landing page or `/genie` for ordering. Follow [MANUAL_TESTING.md](MANUAL_TESTING.md) for the remaining browser acceptance work.
 
 ## Hosting handoff — deployment deferred

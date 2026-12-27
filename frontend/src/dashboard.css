@@ -1,0 +1,258 @@
+.genie-mascot {
+  object-fit: contain;
+  flex-shrink: 0;
+}
+.dashboard-shell .cart-item-name {
+  display: grid;
+  grid-template-columns: 54px minmax(0, 1fr);
+  column-gap: 12px;
+  align-items: center;
+}
+.dashboard-shell .cart-item-name .restaurant-photo {
+  grid-row: span 2;
+  width: 54px;
+  height: 58px;
+  min-height: 0;
+  aspect-ratio: auto;
+  border-radius: 10px;
+}
+.dashboard-shell .cart-item-name .restaurant-photo small {
+  display: none;
+}
+.dashboard-shell .cart-item-name > strong,
+.dashboard-shell .cart-item-name > small {
+  grid-column: 2;
+}
+.dashboard-shell > header .brand span {
+  background: none;
+  transform: none;
+  width: 58px;
+  height: 58px;
+}
+.dashboard-shell > header .brand .genie-mascot {
+  width: 64px;
+  height: 64px;
+  max-width: none;
+}
+.dashboard-genie {
+  display: none;
+}
+.dashboard-shell .surface {
+  box-shadow: 0 8px 32px #8a4b2110;
+  border-color: #efddca;
+}
+.dashboard-shell .genie-panel {
+  background: linear-gradient(160deg, #fff 65%, #fff9ee);
+}
+.dashboard-shell .genie-header {
+  background: linear-gradient(110deg, #fff0df, #fffdf7);
+}
+.dashboard-shell .genie-icon {
+  background: transparent;
+  width: 42px;
+  height: 48px;
+}
+.dashboard-shell .genie-icon .genie-mascot {
+  width: 44px;
+  height: 48px;
+}
+.dashboard-shell .genie-intro .genie-mascot {
+  border-radius: 0;
+  box-shadow: none;
+  object-fit: contain;
+  width: 150px;
+  height: 150px;
+}
+.dashboard-shell .genie-option {
+  display: grid;
+  grid-template-columns: 92px minmax(0, 1fr) auto;
+  gap: 12px;
+  padding: 14px;
+  background: #fff;
+  border: 1px solid #efddca;
+  border-radius: 18px;
+  box-shadow: 0 4px 15px #6b37100a;
+}
+.dashboard-shell .genie-option .restaurant-photo {
+  grid-row: span 2;
+  width: 92px;
+  height: 100px;
+  min-height: 0;
+  aspect-ratio: auto;
+  border-radius: 13px;
+}
+.dashboard-shell .genie-option .restaurant-photo small {
+  font-size: 7px;
+  padding: 3px 5px;
+  left: 4px;
+  bottom: 5px;
+}
+.dashboard-shell .genie-option > div:not(.restaurant-photo) {
+  grid-column: 2 / -1;
+}
+.dashboard-shell .genie-option > button {
+  grid-column: 2;
+  justify-self: start;
+  min-height: 40px;
+}
+.dashboard-shell .genie-option > a {
+  justify-self: end;
+  grid-column: 3;
+}
+.tracking-food {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 16px;
+  border-radius: 20px;
+  background: #fff4e7;
+  margin: 18px 0 24px;
+}
+.tracking-food .restaurant-photo {
+  width: 140px;
+  height: 120px;
+  min-height: 0;
+  aspect-ratio: auto;
+  flex-shrink: 0;
+  border-radius: 15px;
+}
+.tracking-food p {
+  color: #675345;
+  font-size: 13px;
+  margin-top: 8px;
+  line-height: 1.6;
+}
+.tracking-genie {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-radius: 18px;
+  border: 1px solid #ead4bd;
+  background: #fff8ee;
+  padding: 12px;
+  margin-top: 18px;
+}
+.tracking-genie img {
+  width: 66px;
+  height: 78px;
+}
+.tracking-genie small {
+  display: block;
+  margin-top: 6px;
+  color: #873612;
+}
+@media (min-width: 1150px) {
+  .dashboard-shell {
+    max-width: 1700px;
+    padding: 0 36px 0 0;
+    display: grid;
+    grid-template-columns: 215px minmax(0, 1fr);
+    column-gap: 36px;
+  }
+  .dashboard-shell > header {
+    grid-column: 1;
+    grid-row: 1 / 4;
+    position: sticky;
+    top: 0;
+    height: 100dvh;
+    padding: 25px 16px;
+    border-right: 1px solid #ecdccc;
+    background: linear-gradient(180deg, #fffdf9, #fff4e6);
+    flex-direction: column;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    gap: 24px;
+  }
+  .dashboard-shell > header .brand {
+    font-size: 23px;
+    flex-wrap: wrap;
+    justify-content: center;
+    text-align: center;
+    gap: 5px;
+    margin: 0;
+  }
+  .dashboard-shell > header nav {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    order: initial;
+    align-items: stretch;
+    gap: 6px;
+  }
+  .dashboard-shell > header nav a {
+    padding: 14px 17px;
+    border-radius: 16px;
+    font-size: 13px;
+  }
+  .dashboard-shell > header nav a[aria-current] {
+    background: #ff632d;
+    color: #24201d;
+    box-shadow: 0 5px 14px #ff632d25;
+  }
+  .dashboard-shell > header .cart-link {
+    order: initial;
+    justify-content: center;
+    width: 100%;
+  }
+  .dashboard-genie {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 8px;
+    margin-top: auto;
+    font-size: 12px;
+    line-height: 1.5;
+  }
+  .dashboard-genie img {
+    width: 110px;
+    height: 125px;
+  }
+  .dashboard-genie span {
+    color: #873612;
+    font-weight: 750;
+  }
+  .dashboard-shell > main {
+    grid-column: 2;
+    min-width: 0;
+    padding-top: 20px;
+  }
+  .dashboard-shell .genie-panel {
+    height: calc(100dvh - 64px);
+  }
+}
+@media (max-width: 600px) {
+  .tracking-food {
+    align-items: flex-start;
+    gap: 12px;
+    padding: 12px;
+  }
+  .tracking-food .restaurant-photo {
+    width: 90px;
+    height: 95px;
+  }
+  .dashboard-shell .genie-option {
+    grid-template-columns: 66px minmax(0, 1fr) auto;
+    padding: 10px;
+    gap: 9px;
+  }
+  .dashboard-shell .genie-option .restaurant-photo {
+    width: 66px;
+    height: 84px;
+  }
+  .dashboard-shell .genie-option .restaurant-photo small {
+    display: none;
+  }
+  .dashboard-shell .genie-option strong {
+    font-size: 14px;
+  }
+  .dashboard-shell .genie-option small {
+    font-size: 11px;
+  }
+}
+@media (max-height: 800px) {
+  .dashboard-genie img {
+    width: 75px;
+    height: 85px;
+  }
+}

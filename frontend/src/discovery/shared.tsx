@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { MapPin, Utensils } from "lucide-react";
 import { useAccount } from "../api/session";
 import { Button } from "../components/ui/button";
+import { restaurantPhotos } from "./restaurant-photos";
 export const money = (amount: number) =>
   new Intl.NumberFormat("en-IN", {
     style: "currency",
@@ -19,12 +20,23 @@ const photos: Record<string, string> = {
   "South Indian": "food/masala-dosa",
   Seafood: "food/fish-curry",
 };
-export function CuisineImage({ cuisine }: { cuisine: string }) {
+export function CuisineImage({
+  cuisine,
+  restaurantId,
+}: {
+  cuisine: string;
+  restaurantId?: string;
+}) {
+  const restaurantPhoto = restaurantId && restaurantPhotos[restaurantId];
+  const photo = restaurantPhoto || photos[cuisine];
+  const extension = restaurantPhoto?.startsWith("food/restaurants/")
+    ? ".png"
+    : ".webp";
   return (
     <div className="restaurant-photo">
-      {photos[cuisine] ? (
+      {photo ? (
         <img
-          src={"/assets/" + photos[cuisine] + ".webp"}
+          src={"/assets/" + photo + extension}
           alt=""
           loading="lazy"
           decoding="async"

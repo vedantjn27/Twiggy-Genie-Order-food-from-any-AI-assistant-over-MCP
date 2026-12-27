@@ -11,6 +11,7 @@ import { AccountStatus } from "./account/gate";
 import "./styles.css";
 import "./cart/cart.css";
 import "./refinements.css";
+import "./dashboard.css";
 const loadMotion = () => import("./motion-features").then((m) => m.default);
 const client = new QueryClient({ defaultOptions: { queries: { retry: 1 } } });
 createRoot(document.getElementById("root")!).render(

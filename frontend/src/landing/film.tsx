@@ -1,3 +1,4 @@
+import { scheduleDecode } from "./decode-queue";
 import { useEffect, useRef } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -32,6 +33,8 @@ export function ScrollFilm({
     const track = figure.closest(".tg-track")!;
     if (!context) return;
     let worker: Worker | undefined;
+    let cancelWork = () => {};
+    const bitmaps = new Map<number, ImageBitmap>();
     let frames: Blob[] = [];
     let count = 0;
     let progress = 0;
@@ -50,18 +53,25 @@ export function ScrollFilm({
       busy = true;
       const currentGeneration = generation;
       try {
-        const bitmap = await createImageBitmap(blob);
+        const bitmap = bitmaps.get(index) ?? (await createImageBitmap(blob));
         if (
           !disposed &&
           near &&
           !fallback &&
           currentGeneration === generation
         ) {
+          bitmaps.delete(index);
+          bitmaps.set(index, bitmap);
+          while (bitmaps.size > 8) {
+            const oldest = bitmaps.keys().next().value!;
+            bitmaps.get(oldest)!.close();
+            bitmaps.delete(oldest);
+          }
           context.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
           shown = index;
           figure.dataset.ready = "canvas";
         }
-        bitmap.close();
+        if (bitmaps.get(index) !== bitmap) bitmap.close();
       } catch {
         if (currentGeneration === generation) startVideoFallback();
       } finally {
@@ -90,6 +100,7 @@ export function ScrollFilm({
     function startVideoFallback() {
       if (disposed || !near || fallback) return;
       worker?.terminate();
+      cancelWork();
       clearTimeout(watchdog);
       frames = [];
       fallback = true;
@@ -110,7 +121,10 @@ export function ScrollFilm({
     video.addEventListener("error", failed);
     const release = () => {
       generation++;
+      bitmaps.forEach((bitmap) => bitmap.close());
+      bitmaps.clear();
       worker?.terminate();
+      cancelWork();
       worker = undefined;
       clearTimeout(watchdog);
       frames = [];
@@ -141,51 +155,58 @@ export function ScrollFilm({
           startVideoFallback();
           return;
         }
-        try {
-          worker = new Worker(new URL("./frames.worker.ts", import.meta.url), {
-            type: "module",
-          });
-          watchdog = setTimeout(startVideoFallback, 15000);
-          worker.onerror = startVideoFallback;
-          worker.onmessage = ({
-            data,
-          }: MessageEvent<{
-            count?: number;
-            width?: number;
-            height?: number;
-            index?: number;
-            blob?: Blob;
-            failed?: boolean;
-            done?: boolean;
-          }>) => {
-            if (disposed || !near || fallback) return;
-            if (data.failed) {
-              startVideoFallback();
-              return;
-            }
-            if (data.count) {
-              count = data.count;
-              canvas.width = data.width!;
-              canvas.height = data.height!;
-            }
-            if (data.blob && data.index !== undefined) {
-              frames[data.index] = data.blob;
-              void paint();
-            }
-            if (data.done) {
-              clearTimeout(watchdog);
-              worker?.terminate();
-              worker = undefined;
-            }
-          };
-          worker.postMessage({
-            url: new URL("/assets/videos/" + clip + ".mp4", location.origin)
-              .href,
-            width: window.innerWidth < 700 ? 640 : 1280,
-          });
-        } catch {
-          startVideoFallback();
-        }
+        cancelWork = scheduleDecode((done) => {
+          try {
+            worker = new Worker(
+              new URL("./frames.worker.ts", import.meta.url),
+              {
+                type: "module",
+              },
+            );
+            watchdog = setTimeout(startVideoFallback, 15000);
+            worker.onerror = startVideoFallback;
+            worker.onmessage = ({
+              data,
+            }: MessageEvent<{
+              count?: number;
+              width?: number;
+              height?: number;
+              index?: number;
+              blob?: Blob;
+              failed?: boolean;
+              done?: boolean;
+            }>) => {
+              if (disposed || !near || fallback) return;
+              if (data.failed) {
+                startVideoFallback();
+                return;
+              }
+              if (data.count) {
+                count = data.count;
+                canvas.width = data.width!;
+                canvas.height = data.height!;
+              }
+              if (data.blob && data.index !== undefined) {
+                frames[data.index] = data.blob;
+                void paint();
+              }
+              if (data.done) {
+                clearTimeout(watchdog);
+                worker?.terminate();
+                worker = undefined;
+                done();
+              }
+            };
+            worker.postMessage({
+              url: new URL("/assets/videos/" + clip + ".mp4", location.origin)
+                .href,
+              width: window.innerWidth < 700 ? 640 : 960,
+            });
+          } catch {
+            startVideoFallback();
+            done();
+          }
+        });
       },
       { rootMargin: "350px" },
     );

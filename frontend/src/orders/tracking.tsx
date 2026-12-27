@@ -25,6 +25,8 @@ import { followOrders } from "../chat/stream";
 import { useChat } from "../chat/state";
 import { cancelOrder, orderKey, historyKey, usualsKey } from "./data";
 import "./orders.css";
+import { CuisineImage } from "../discovery/shared";
+import { GenieMascot } from "../components/genie-mascot";
 
 const icons = {
   PLACED: ShoppingBag,
@@ -173,6 +175,10 @@ function Tracking({ id }: { id: string }) {
             <p className="hint">
               Placed {placedDate(data.placed_at)} · Simulated delivery
             </p>
+            <p className="hint">
+              Order reference:{" "}
+              <span style={{ overflowWrap: "anywhere" }}>{data.order_id}</span>
+            </p>
           </div>
           <Timeline order={data} />
           {order.isError && (
@@ -190,6 +196,13 @@ function Tracking({ id }: { id: string }) {
           <div className="tracking-grid">
             <section className="tracking-receipt surface">
               <h2>Your order</h2>
+              <div className="tracking-food">
+                <CuisineImage restaurantId={data.restaurant_id} cuisine="" />
+                <div>
+                  <strong>A little something delicious.</strong>
+                  <p>{data.items.map((item) => item.name).join(" · ")}</p>
+                </div>
+              </div>
               <OrderSummary order={data} />
               <Button asChild variant="outline">
                 <Link to="/orders">See other orders</Link>
@@ -234,6 +247,13 @@ function Tracking({ id }: { id: string }) {
                     Cancel order
                   </Button>
                 )}
+                <Link className="tracking-genie" to="/genie">
+                  <GenieMascot />
+                  <span>
+                    <strong>Got a craving or a question?</strong>
+                    <small>Chat with Genie →</small>
+                  </span>
+                </Link>
               </div>
             </aside>
           </div>

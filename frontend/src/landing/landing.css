@@ -1046,3 +1046,58 @@
     height: 360px;
   }
 }
+
+/* Preserve the complete food composition on both tall and wide displays. */
+.tg-showcase-media {
+  background: #110e09;
+}
+.tg-showcase-media .tg-film > img,
+.tg-showcase-media .tg-film > canvas,
+.tg-showcase-media .tg-film > video {
+  object-fit: contain;
+  object-position: center;
+}
+.tg-boxes {
+  max-width: 1200px;
+  gap: clamp(14px, 3vw, 46px);
+}
+.tg-box .tg-film {
+  height: clamp(260px, 53svh, 590px);
+}
+.tg-boxes-section .tg-sticky {
+  gap: 12px;
+}
+@media (max-width: 700px) {
+  .tg-box .tg-film {
+    height: 40svh;
+    min-height: 220px;
+    max-height: 390px;
+  }
+  .tg-boxes-section .tg-sticky {
+    padding-inline: 12px;
+  }
+}
+@media (max-height: 600px) {
+  .tg-boxes-section .tg-sticky {
+    padding-block: 40px;
+  }
+  .tg-box .tg-film {
+    height: 380px;
+  }
+}
+
+.tg-header .brand span {
+  background: transparent;
+  transform: none;
+}
+.tg-header .brand .genie-mascot {
+  width: 58px;
+  height: 58px;
+  max-width: none;
+}
+@media (max-width: 700px) {
+  .tg-header .brand .genie-mascot {
+    width: 46px;
+    height: 46px;
+  }
+}
